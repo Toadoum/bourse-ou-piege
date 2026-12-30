@@ -39,14 +39,14 @@
 
     // Phrase complète autour d'une position
     const cuts = [0];
-    for (const m of text.matchAll(/\n+|[.!?…]+(?=\s+[^a-zà-ÿ\s])/g)) cuts.push(m.index + m[0].length);
+    for (const m of text.matchAll(/\n+|[.!?…]+(?=\s+[^a-zà-ÿ\s])|(?<=[a-zà-ÿ0-9]{3})[.!?](?=[A-ZÀ-Þ][a-zà-ÿ]{2})/g)) cuts.push(m.index + m[0].length);
     cuts.push(text.length);
     const span = i => {
       let a = 0, b = text.length;
       for (const c of cuts) { if (c <= i) a = c; else { b = c; break; } }
       while (a < b && /\s/.test(text[a])) a++;
       while (b > a && /\s/.test(text[b - 1])) b--;
-      if (b - a > 260) { a = Math.max(a, i - 110); b = Math.min(b, i + 150); }
+      if (b - a > 260) { a = Math.max(a, i - 110); b = Math.min(b, i + 150); while (a > 0 && a < i && /\S/.test(text[a - 1])) a++; while (b < text.length && /\S/.test(text[b])) b++; while (a < i && /\s/.test(text[a])) a++; }
       return { a, b, quote: text.slice(a, b) };
     };
     const has = (s, p) => re(p).test(n.slice(s.a, s.b));
