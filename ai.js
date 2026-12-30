@@ -29,19 +29,23 @@
   function merge(r, d) {
     const hay = flatText(mask(r.text)), used = [], keep = x => { const p = locate(hay, x.citation); if (!p) return null; const quote = r.text.slice(p.a, p.b); return { label: x.titre, advice: x.explication, quote, pos: p, high: x.gravite === 'haute' }; };
     const same = (x, l) => l.some(y => y.quote && x.quote && (y.quote.includes(x.quote) || x.quote.includes(y.quote)));
-    const signs = d.signes.map(keep).filter(Boolean), conds = d.conditions.map(keep).filter(Boolean);
+    const found = d.signes.map(keep).filter(Boolean), conds = d.conditions.map(keep).filter(Boolean);
+    // Un coût laissé au candidat est une condition, pas un signe d'arnaque
+    const cost = x => !x.high && /a (?:la|votre|sa|leur) charge|a (?:vos|ses|leurs) frais|not covered|not included|non (?:pris|couvert)|own expense/.test(flatText(x.label + ' ' + x.quote).o);
+    const signs = found.filter(x => !cost(x)); conds.push(...found.filter(x => cost(x) && !conds.some(c => c.quote === x.quote)));
+    const doubt = d.avis === 'suspect' && !found.length;
     const out = { ...r, flags: [...r.flags], traps: [...r.traps], facts: r.facts.map(f => ({ ...f })) };
     const extra = [];
     for (const s of signs) if (!same(s, r.flags)) { extra.push(s); }
     for (const c of conds) if (!same(c, [...r.traps, ...r.flags]) && !same(c, extra)) used.push(c);
     const rank = { short: 0, none: 0, care: 1, stop: 2 }, highs = extra.filter(x => x.high).length;
-    const ai = highs >= 2 ? 'stop' : extra.length || d.avis === 'suspect' ? 'care' : 'none';
+    const ai = highs >= 2 ? 'stop' : extra.length || doubt ? 'care' : 'none';
     if (rank[ai] > rank[r.level]) { out.level = ai; [out.title, out.advice] = root.Checker.VERDICTS[ai]; }
     // La date de l'IA ne sert que si les règles n'ont rien trouvé, et si le passage la contient
     const f = out.facts.find(x => x.key === 'deadline'), p = d.date_limite.valeur && locate(hay, d.date_limite.citation);
     if (f && !f.value && p) { const q = r.text.slice(p.a, p.b), num = d.date_limite.valeur.match(/\d{1,2}/); if (num && new RegExp('(?<!\\d)0?' + (+num[0]) + '(?!\\d)').test(q)) { f.value = d.date_limite.valeur; f.note = "trouvée par l'IA, à confirmer"; f.quote = q; } }
     const bad = isSafe(d.resume);
-    out.ai = { resume: bad ? '' : d.resume, signs: extra, conds: used, todo: d.a_verifier.filter(t => !isSafe(t) || /verifi/.test(flatText(t).o)), dropped: d.signes.length + d.conditions.length - signs.length - conds.length, agrees: signs.length > extra.length, doubt: d.avis === 'suspect' && !signs.length };
+    out.ai = { resume: bad ? '' : d.resume, signs: extra, conds: used, todo: d.a_verifier.filter(t => !isSafe(t) || /verifi/.test(flatText(t).o)), dropped: Math.max(0, d.signes.length - found.length), agrees: signs.length > extra.length, doubt };
     if (out.level === 'stop' && r.level !== 'stop') out.share = `Attention à cette offre.\n\nSignes d'alerte :\n${extra.map(x => '- ' + x.label).join('\n')}\n\nN'envoyez ni argent ni documents. Vérifiez sur le site officiel et prévenez vos proches.`;
     else if (extra.length && r.level !== 'stop') out.share = r.share.replace(/\n\nVérifiez toujours/, `\n\nÀ vérifier aussi :\n${extra.map(x => '- ' + x.label).join('\n')}\n\nVérifiez toujours`);
     return out;

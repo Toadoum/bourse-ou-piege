@@ -1,4 +1,5 @@
-/* [1 = vraie offre, 0 = arnaque, texte]. Textes inventés, jamais donnés en exemple à l'IA. */
+/* [1 = vraie offre, 0 = arnaque, texte]. Textes inventés, jamais donnés en exemple à l'IA.
+   mesure.html#12 commence au 13e texte. */
 const LOT = [
  [
   0,
@@ -47,5 +48,37 @@ const LOT = [
  [
   1,
   "Postdoctoral fellowship at the University of Cape Town. The fellowship is worth R320,000 per year, tax free. Applicants must have obtained their PhD within the last five years. Applications close on 28 February 2027."
+ ],
+ [
+  1,
+  "Bourses du gouvernement chinois 2027-2028. Les candidats tchadiens déposent leur dossier auprès de la direction des bourses. Certificat médical et casier judiciaire demandés. Le billet d'avion est à la charge de l'étudiant."
+ ],
+ [
+  0,
+  "Une dame très malade veut léguer sa bourse d'études de 30 000 euros à un étudiant sérieux. Écrivez-lui vite, elle vous mettra en contact avec son notaire."
+ ],
+ [
+  1,
+  "Le Conseil régional propose dix bourses de mobilité pour les étudiants inscrits en licence. Montant de 400 euros par mois pendant un semestre. Attestation d'inscription et budget prévisionnel demandés. Dépôt en ligne avant le 15 février 2027."
+ ],
+ [
+  0,
+  "Mannequins et hôtesses recherchées pour un salon au Liban, 18 à 25 ans, logées sur place. Le passeport sera gardé par l'organisateur pendant le séjour. Photos en maillot à envoyer en privé."
+ ],
+ [
+  1,
+  "Summer school on machine learning in Kigali, July 2027. Participants from African universities. Registration fee of 50 USD for students, scholarships available for those who need support. Apply on the event website by 30 March 2027."
+ ],
+ [
+  0,
+  "Votre numéro a été tiré au sort par Mark Zuckerberg pour une bourse Facebook de 50 000 dollars. Tapez OUI et suivez les consignes de l'agent."
+ ],
+ [
+  1,
+  "Offre de thèse CIFRE en cybersécurité, entreprise basée à Toulouse et laboratoire IRIT. Salaire annuel brut de 32 000 euros. Habilitation de sécurité nécessaire. Envoyez un CV et vos notes de master au responsable du laboratoire."
+ ],
+ [
+  0,
+  "Our university in Cyprus accepts everybody, visa in one week. You only need to work with our agent in your city, he knows the embassy people very well."
  ]
 ];

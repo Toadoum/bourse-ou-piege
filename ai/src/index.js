@@ -38,7 +38,7 @@ Si tu trouves une chose anormale, tu DOIS l'écrire dans signes, pas seulement d
 
 Chaque citation recopie mot pour mot un court passage du texte (3 à 25 mots), dans la langue du texte.
 
-Ce qui est NORMAL et n'est pas un signe : un salaire ou une bourse d'un montant courant, un master exigé, des heures d'enseignement, un dossier sur le site d'une université, des frais de candidature payés sur ce site, un test de langue, un texte court, un lien absent. Une vraie offre a zéro signe.`;
+Ce qui est NORMAL et n'est pas un signe : un salaire ou une bourse d'un montant courant, un master exigé, des heures d'enseignement, un dossier sur le site d'une université, des frais de candidature payés sur ce site, un test de langue, un certificat médical, un billet ou un visa à la charge du candidat (c'est une condition), un texte court, un lien absent. Une vraie offre a zéro signe.`;
 
 // Deux exemples : une arnaque sans mot habituel, une offre normale
 const EXAMPLES = [

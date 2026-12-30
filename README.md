@@ -33,6 +33,10 @@ node test/run-corpus.js   # real offers and scams
 node test/test-ai.mjs     # AI service and its checks
 ```
 
+To measure the real AI, open `test/mesure.html` on the site. It sends one text every 11 seconds and uses the daily free quota.
+
+When you change a script, also change `?v=` in `index.html`, so that browsers load the new files together.
+
 `test/corpus.js` holds the offers. Scam messages are rewritten from cases reported by the press and fact-checkers. Add every missed scam there.
 
 ## Limits
