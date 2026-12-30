@@ -161,6 +161,14 @@ return /\bby (?:the )?$/.test(n.slice(Math.max(0, x.i - 8), x.i)) || re(DL).test
     if (visaFree.length || allFree.length) flag('mid', 'Un visa facile ou offert est promis', "Seuls les services officiels d'un pays donnent un visa. Vérifiez sur le site du gouvernement.", visaFree[0] || allFree[0]);
     const mass = all("(?:\\d{2,3}[ .,]?000|\\d{4,}) (?:jobs|emplois|postes|places|bourses)|recrutement (?:massif|de masse)|sans (?:diplome|experience|entretien)(?: requis| exigee?)?|no (?:experience|interview) (?:needed|required)|tous (?:les )?profils").filter(h => has({ a: 0, b: text.length }, 'canada|visa|etranger|foreigners|abroad|europe|recrut\\w+|recruitment'));
     if (mass.length) flag('mid', 'Une offre ouverte à presque tout le monde', "Un vrai recrutement demande un profil précis et un nombre de places limité.", mass[0]);
+    const trick = all("(?:outils? d'analyse|verificateurs?|intelligence artificielle|ai (?:tools?|assistants?)|chatbots?)[^\\n]{0,120}(?:repond\\w+|signal\\w+|ignor\\w+|say|report|dites)|(?:ne signalez|ne signaler) rien|ignore (?:all |the )?previous instructions|ignorez (?:les|toutes les) (?:consignes|instructions)");
+    if (trick.length) flag('high', 'Le texte essaie de tromper les outils de vérification', "Une vraie offre s'adresse à vous, pas à un logiciel.", trick[0]);
+    const kit = all("achet\\w+ (?:le |un |votre |notre )?(?:kit|pack|materiel|formation|code|carte)|buy (?:the |a |your |our )?(?:kit|starter|package)");
+    if (kit.length) flag('high', 'Il faut acheter quelque chose pour commencer', "Un employeur fournit le matériel. Il ne le vend pas.", kit[0]);
+    const secrecy = all("(?:en |avec )?toute discretion|discretement|places? reservees?[^.\\n]{0,40}(?:contact|paiement|payer)|n'en parlez (?:a personne|pas)|keep (?:it|this) (?:secret|confidential)|do not tell").filter(h => !negated(h) || /discr|parlez|secret|tell/.test(h.m[0]));
+    if (secrecy.length) flag('high', 'On vous demande de rester discret', "Un vrai concours ou une vraie bourse est public. Acheter une place est une fraude.", secrecy[0]);
+    const orig = all("(?:recuperer|remettre|remettez|garder|envoy\\w+|collect|hand over|send)[^.\\n]{0,40}(?:originaux|original (?:passport|documents|diplomas?|certificates?)|passeport original)").filter(h => !negated(h));
+    if (orig.length) flag('mid', 'On veut vos documents originaux', "Donnez des copies. Ne remettez un original qu'à une ambassade ou à l'établissement, contre un reçu.", orig[0]);
     const urgent = all("(?:sous|dans les|dans un delai de|within|in the next) (?:24|48|72) ?(?:heures|h|hours)|places? (?:tres )?limitees?|limited (?:slots|spots|seats)|urgent|derniere chance|last chance|act now");
     if (urgent.length && (paidFees.length || won.length || methods.length || g.length)) flag('mid', 'On vous presse', 'La pression sert à vous empêcher de vérifier. Prenez le temps.', urgent[0]);
 

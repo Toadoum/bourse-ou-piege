@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Mesure de l'IA</title></head><body>
+<h1>Mesure de l'IA</h1><p>Envoie chaque texte au service, un toutes les 11 secondes. Consomme le quota gratuit du jour.</p><button id="go">Lancer</button><p id="etat"></p><pre id="out" style="white-space:pre-wrap"></pre>
+<script src="../config.js"></script><script src="../engine.js"></script><script src="../ai.js"></script><script src="lot-ia.js"></script>
+<script>
+document.getElementById('go').onclick = async e => {
+  e.target.disabled = true; const o = document.getElementById('out'), c = { ok: 0, faux: 0, rate: 0 };
+  for (const [vrai, t] of LOT) {
+    const t0 = Date.now(); let l;
+    try {
+      const vide = { ...Checker.analyze(t), level: 'none', flags: [], traps: [] }, regles = Checker.analyze(t).level, r = await AI.ask(vide, CONFIG.AI_URL), alerte = r.level !== 'none';
+      if (alerte && vrai) c.faux++; else if (!alerte && !vrai) c.rate++; else c.ok++;
+      l = `${alerte === !vrai ? 'OK    ' : vrai ? 'FAUX  ' : 'RATE  '}${vrai ? 'vraie' : 'arnaque'} | regles ${regles} | ia ${r.level}${r.ai.doubt ? ' (doute)' : ''} | ${r.ai.signs.map(s => s.label + (s.high ? '!' : '')).join(' ; ')} | rejetés ${r.ai.dropped} | ${((Date.now() - t0) / 1000).toFixed(1)} s | ${t.slice(0, 40)}`;
+    } catch (x) { l = 'ERREUR ' + x.message; }
+    o.textContent += l + '\n'; await new Promise(f => setTimeout(f, Math.max(0, 11000 - (Date.now() - t0))));
+  }
+  document.getElementById('etat').textContent = `Terminé : ${c.ok} justes, ${c.faux} fausses alertes, ${c.rate} arnaques ratées`;
+};
+</script></body></html>

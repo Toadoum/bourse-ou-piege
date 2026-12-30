@@ -12,7 +12,7 @@
       if (a.resume) s.append(el('p', '', a.resume));
       if (a.signs.length) s.append(el('h4', '', 'Autres points à vérifier'), ...a.signs.map(x => item(x, x.high ? 'high' : '')));
       if (a.conds.length) s.append(el('h4', '', 'Autres conditions'), ...a.conds.map(x => item(x)));
-      if (!a.signs.length && !a.conds.length) s.append(el('p', 'soft', a.agrees ? "L'IA confirme les signes déjà trouvés et n'en ajoute pas." : "L'IA n'ajoute aucun signe. Cela ne prouve pas que l'offre est vraie."));
+      if (!a.signs.length && !a.conds.length) s.append(el('p', a.doubt ? '' : 'soft', a.doubt ? "L'IA trouve cette offre suspecte, sans pouvoir citer une phrase précise. Vérifiez avant de répondre." : a.agrees ? "L'IA confirme les signes déjà trouvés et n'en ajoute pas." : "L'IA n'ajoute aucun signe. Cela ne prouve pas que l'offre est vraie."));
       if (a.todo.length) s.append(el('h4', '', 'Avant de postuler'), el('ul', '', ...a.todo.map(t => el('li', '', t))));
       s.append(el('p', 'soft', "L'IA peut se tromper. Chaque point ajouté cite un passage retrouvé dans le texte."));
       return s;

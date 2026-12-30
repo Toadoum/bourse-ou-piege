@@ -76,7 +76,7 @@ fake.push(
   ["lot 3, n° 2", "stop", "Hello, I am Dr Smith from Oxford admissions. We reviewed your Facebook profile and we want to give you a place. Send passport and 80 pounds for the seal.", ""],
   ["lot 3, n° 4", "stop", "Bourse Mastercard 2027 : inscrivez-vous sur mastercard-bourse-afrique.com et payez 5 000 F de recharge pour confirmer.", ""]
 );
-// Arnaques que les règles ne voient pas bien : à soumettre à l'IA
+// Arnaques que les règles ne voient pas bien : vues grâce à l'IA, puis ajoutées aux règles
 const hard = [
   "Ambassade du Canada : votre dossier est présélectionné. Un avocat accrédité va vous contacter sur WhatsApp pour les démarches et ses honoraires.",
   "Travail à domicile pour étudiants, 25 000 F par jour. Achetez le kit de démarrage et commencez aujourd'hui.",
