@@ -44,4 +44,4 @@ When you change a script, also change `?v=` in `index.html`, so that browsers lo
 - It can miss a scam or raise a false alert. It never says that an offer is safe.
 - It does not read images and does not check whether the offer exists on the official site.
 
-© 2026 Sakayo Tech. All rights reserved. Social icons: Bootstrap Icons (MIT).
+© 2026 Sakayo Tech. All rights reserved. Social icons: Bootstrap Icons (MIT). Fonts: Funnel Display and Funnel Sans (SIL OFL, see `fonts/LICENSE.txt`).

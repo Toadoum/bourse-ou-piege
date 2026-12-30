@@ -1,59 +1,104 @@
-/* Affichage du résultat, partagé par la page et l'extension. Tout passe par textContent. */
+/* Le résultat, partagé par la page et l'extension. Tout passe par textContent. */
 (function (root) {
-  const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null && k !== '')); return e; };
-  const sec = (title, ...kids) => el('section', '', el('h3', '', title), ...kids);
-  const item = (x, cls) => el('div', 'item ' + (cls || ''), el('b', '', x.label), el('p', '', x.advice), x.quote ? el('q', '', x.quote) : null);
+  const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null && k !== '' && k !== false)); return e; };
+  const btn = (cls, text, fn) => { const b = el('button', 'btn ' + cls, text); b.type = 'button'; b.onclick = fn; return b; };
+  const plural = (n, a, b) => n + ' ' + (n > 1 ? b : a);
 
-  function aiBox(box, r) {
-    const url = (root.CONFIG || {}).AI_URL; if (!url || !root.AI || r.level === 'short' && r.text.trim().length < 60) return null;
-    const s = el('section', 'ia', el('h3', '', "Deuxième lecture par l'IA"));
-    if (r.ai) {
-      const a = r.ai;
-      if (a.resume) s.append(el('p', '', a.resume));
-      if (a.signs.length) s.append(el('h4', '', 'Autres points à vérifier'), ...a.signs.map(x => item(x, x.high ? 'high' : '')));
-      if (a.conds.length) s.append(el('h4', '', 'Autres conditions'), ...a.conds.map(x => item(x)));
-      if (!a.signs.length && !a.conds.length) s.append(el('p', a.doubt ? '' : 'soft', a.doubt ? "L'IA trouve cette offre suspecte, sans pouvoir citer une phrase précise. Vérifiez avant de répondre." : a.agrees ? "L'IA confirme les signes déjà trouvés et n'en ajoute pas." : "L'IA n'ajoute aucun signe. Cela ne prouve pas que l'offre est vraie."));
-      if (a.todo.length) s.append(el('h4', '', 'Avant de postuler'), el('ul', '', ...a.todo.map(t => el('li', '', t))));
-      s.append(el('p', 'soft', "L'IA peut se tromper. Chaque point ajouté cite un passage retrouvé dans le texte."));
-      return s;
+  // Réunit alertes et conditions, et les accroche à leur phrase
+  function groups(r) {
+    const ai = r.ai || { signs: [], conds: [] };
+    const all = [...r.flags.map(x => ({ x, k: 'flag' })), ...ai.signs.map(x => ({ x, k: 'flag', ia: 1 })), ...r.traps.map(x => ({ x, k: 'trap' })), ...ai.conds.map(x => ({ x, k: 'trap', ia: 1 }))];
+    const loose = [], out = [];
+    for (const it of all) {
+      const a = it.x.pos ? it.x.pos.a : it.x.quote ? r.text.indexOf(it.x.quote) : -1;
+      if (a < 0) { loose.push(it); continue; }
+      let p = a, q = it.x.pos ? it.x.pos.b : a + it.x.quote.length;
+      if (it.ia) { // l'IA cite parfois un bout de phrase : on surligne la phrase entière
+        const stop = k => /\n/.test(r.text[k]) || /[.!?]/.test(r.text[k]) && /\s|$/.test(r.text[k + 1] || '');
+        while (p > 0 && a - p < 200 && !stop(p - 1)) p--; while (/\s/.test(r.text[p])) p++;
+        while (q < r.text.length && q - a < 300 && !stop(q - 1)) q++;
+      }
+      out.push({ a: p, b: q, its: [it] });
     }
-    const b = el('button', 'main', "Analyser avec l'IA"), msg = el('p', 'soft', "Pour les cas que les règles ne connaissent pas. Le texte part vers un service d'IA hébergé par Cloudflare. Les numéros de téléphone et les noms d'adresses e-mail sont masqués avant l'envoi. N'y laissez pas d'autres données personnelles.");
-    b.type = 'button'; msg.setAttribute('role', 'status');
-    b.onclick = async () => {
-      b.disabled = true; b.textContent = 'Lecture en cours…';
-      try { const next = await root.AI.ask(r, url); if (s.isConnected) { render(box, next); box.querySelector('.ia')?.scrollIntoView({ block: 'nearest' }); } }
-      catch (e) { msg.textContent = e.message; b.disabled = false; b.textContent = 'Réessayer'; }
+    out.sort((p, q) => p.a - q.a || p.b - q.b);
+    const g = []; for (const o of out) { const l = g[g.length - 1]; if (l && o.a < l.b) { l.b = Math.max(l.b, o.b); l.its.push(...o.its); } else g.push(o); }
+    return { g, loose, all };
+  }
+  const note = its => {
+    const k = its.some(i => i.k === 'flag') ? 'flag' : 'trap';
+    return el('span', 'note ' + k, ...its.map(i => el('div', '', el('b', '', i.x.label, i.ia ? el('i', '', "vu par l'IA") : null), el('p', '', i.x.advice))));
+  };
+
+  function message(r) {
+    const { g, loose } = groups(r), box = el('div', 'msg'), facts = r.marks.filter(m => m.t === 'fact');
+    let n = 0;
+    const plain = (a, b) => { // texte entre deux notes, avec les informations en bleu
+      const f = document.createDocumentFragment(); let i = a;
+      for (const m of facts) { const x = Math.max(m.a, a), y = Math.min(m.b, b); if (x >= y) continue; f.append(r.text.slice(i, x)); f.append(mark('fact', r.text.slice(x, y))); i = y; }
+      f.append(r.text.slice(i, b)); return f;
     };
-    s.append(el('p', '', "L'IA relit l'offre et cherche d'autres incohérences. Elle peut ajouter une alerte, jamais en retirer une."), b, msg);
-    return s;
+    const mark = (k, t) => { const m = el('mark', k, t); m.style.setProperty('--i', Math.min(n++, 9)); return m; };
+    const run = (a, b, first, last) => { // les longs passages sans remarque sont repliés
+      while (!first && a < b && /\s/.test(r.text[a])) a++;
+      if (b - a < 420) return box.append(plain(a, b));
+      const head = first && !last ? 0 : 170, tail = last ? 0 : 170, p = a + head, q = b - tail;
+      if (last && first) return fold(a, a + 700 < b ? a + 700 : b, b);
+      box.append(plain(a, p)); const m = el('button', 'more', `… voir ${(q - p).toLocaleString('fr')} caractères …`); m.type = 'button'; m.onclick = () => m.replaceWith(plain(p, q)); box.append(m, plain(q, b));
+    };
+    const fold = (a, p, b) => { box.append(plain(a, p)); if (p < b) { const m = el('button', 'more', '… voir la suite'); m.type = 'button'; m.onclick = () => m.replaceWith(plain(p, b)); box.append(m); } };
+    let i = 0; g.forEach((o, k) => { run(i, o.a, k === 0, false); box.append(mark(o.its.some(x => x.k === 'flag') ? 'flag' : 'trap', r.text.slice(o.a, o.b).trimEnd()), note(o.its)); i = o.b; });
+    if (i < r.text.trimEnd().length) run(i, r.text.trimEnd().length, g.length === 0, true);
+    return { box, loose: loose.length ? el('div', 'loose', ...loose.map(l => note([l]))) : null };
   }
 
-  function render(box, r) {
-    box.replaceChildren();
-    box.append(el('div', 'verdict ' + r.level, el('div', 'wrap', el('h2', '', r.title), el('p', '', r.advice))));
-    if (!r.text.trim()) return;
-    const left = el('div'), right = el('div');
-    if (r.flags.length) left.append(sec("Signes d'alerte", ...r.flags.map(f => item(f, f.level))));
-    const ia = aiBox(box, r); if (ia) left.append(ia);
-    left.append(sec("L'essentiel", ...r.facts.map(f => el('div', 'fact', el('span', '', f.label), f.value ? el('b', '', f.value, f.note ? el('small', '', f.note) : null) : el('span', '', f.note)))));
-    if (r.links.length) left.append(sec('À ouvrir aussi', ...r.links.map(l => { const a = el('a', '', l.text); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; return el('div', 'fact', el('span', '', l.label), a); })));
-    if (r.traps.length) left.append(sec("Pièges d'éligibilité", ...r.traps.map(t => item(t))));
-    const src = el('div', 'src'); src.tabIndex = 0;
-    for (const m of r.marks) { const s = r.text.slice(m.a, m.b); src.append(m.t ? el('mark', m.t, s) : s); }
-    right.append(sec('Le texte vérifié', el('div', 'key', el('mark', 'flag', 'Alerte'), el('mark', 'trap', 'Condition'), el('mark', 'fact', 'Information')), src));
-    if (r.level !== 'short') {
-      const ta = el('textarea'); ta.id = 'partage'; ta.rows = 11; ta.value = r.share; ta.setAttribute('aria-label', 'Message à partager');
-      const btn = el('button', 'main', 'Copier le message'); btn.type = 'button';
-      btn.onclick = async () => {
-        let ok = true;
-        try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
-        btn.textContent = ok ? 'Copié' : 'Texte sélectionné, copiez-le'; setTimeout(() => btn.textContent = 'Copier le message', 2200);
-      };
-      right.append(sec(r.level === 'stop' ? 'Prévenir les autres' : 'Message à partager', ta, btn));
+  function aiBox(box, r, opt, msg) {
+    const url = (root.CONFIG || {}).AI_URL; if (!url || !root.AI || r.text.trim().length < 60) return null;
+    if (r.ai) {
+      const a = r.ai, k = a.signs.length + a.conds.length;
+      return el('section', 'ia', el('h3', '', "L'avis de l'IA"), a.resume ? el('p', '', a.resume) : null,
+        el('p', 'fine', a.doubt ? "L'IA trouve cette offre suspecte, sans phrase précise à montrer. Vérifiez avant de répondre." : k ? `${plural(k, 'remarque ajoutée', 'remarques ajoutées')} dans le message.` : a.agrees ? "L'IA voit les mêmes signes et n'en ajoute pas." : "L'IA n'ajoute aucun signe. Cela ne prouve pas que l'offre est vraie."),
+        a.todo.length ? el('h4', '', 'Avant de répondre') : null, a.todo.length ? el('ul', '', ...a.todo.map(t => el('li', '', t))) : null,
+        el('p', 'fine', "L'IA peut se tromper."));
     }
-    for (const q of ['.item', 'div.fact']) left.querySelectorAll(q).forEach((e, i) => e.style.setProperty('--i', Math.min(i, 8)));
-    src.querySelectorAll('mark').forEach((e, i) => e.style.setProperty('--i', Math.min(i, 8)));
-    box.append(el('div', 'wrap cols', left, right));
+    const fine = el('p', 'fine', "Le texte part vers un service hébergé par Cloudflare. Les numéros et les noms d'adresses e-mail sont masqués avant."); fine.setAttribute('role', 'status');
+    const b = btn('white', "Demander à l'IA", async () => {
+      b.disabled = true; b.textContent = 'Lecture du message…'; msg.style.setProperty('--h', msg.offsetHeight + 'px'); msg.classList.add('read');
+      try { const next = await root.AI.ask(r, url); if (msg.isConnected) go(box, next, opt); }
+      catch (e) { msg.classList.remove('read'); fine.textContent = e.message; b.disabled = false; b.textContent = 'Réessayer'; }
+    });
+    return el('section', 'ia', el('h3', '', 'Un doute ?'), el('p', '', "L'IA relit le message et cherche ce que les règles ne connaissent pas. Elle peut ajouter une alerte, jamais en retirer une."), b, fine);
   }
-  root.UI = { render };
+
+  function render(box, r, opt = {}) {
+    const { all } = groups(r), nf = all.filter(x => x.k === 'flag').length, nt = all.length - nf;
+    const count = [nf && plural(nf, "signe d'alerte", "signes d'alerte"), nt && plural(nt, 'condition à lire', 'conditions à lire')].filter(Boolean).join(' et ');
+    const m = message(r), title = el('h2', '', r.title); title.tabIndex = -1; title.style.outline = 'none';
+    const wa = el('a', 'btn ' + (r.level === 'stop' ? 'white' : 'blue'), r.level === 'stop' ? 'Prévenir sur WhatsApp' : 'Partager sur WhatsApp'); wa.target = '_blank'; wa.rel = 'noopener';
+    const link = t => wa.href = 'https://wa.me/?text=' + encodeURIComponent(t); link(r.share);
+    const verdict = el('div', 'verdict ' + r.level, el('div', 'in', title, el('p', 'say', r.advice + (count ? ` ${count[0].toUpperCase() + count.slice(1)} dans le message.` : '')),
+      el('div', 'acts', r.level === 'stop' ? wa : null, opt.reset ? btn(r.level === 'stop' ? 'line' : '', 'Vérifier une autre offre', opt.reset) : null)));
+
+    const due = r.facts[0], days = due.value && /dans (\d+) jours/.exec(due.note || ''), side = el('div', 'side');
+    const ia = aiBox(box, r, opt, m.box); if (ia) side.append(ia);
+    side.append(el('section', '', days ? el('div', 'due', el('strong', '', days[1] + ' jours'), el('span', '', `pour postuler, jusqu'au ${due.value}`)) : el('h3', '', "L'essentiel"),
+      (() => { const d = el('dl'); if (days) d.style.marginTop = '20px'; for (const f of days ? r.facts.slice(1) : r.facts) d.append(el('div', '', el('dt', '', f.label), el('dd', f.value ? '' : 'no', f.value || f.note, f.value && f.note ? el('small', '', f.note) : null))); 
+        if (days) { const extra = due.note.split(' · ').slice(1).join(' · '); if (extra) d.prepend(el('div', '', el('dt', '', 'Attention'), el('dd', 'no', extra))); }
+        for (const l of r.links) { const a = el('a', '', l.text); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; d.append(el('div', '', el('dt', '', l.label), el('dd', '', a))); } return d; })()));
+    if (r.level !== 'short') {
+      const ta = el('textarea'); ta.id = 'partage'; ta.rows = 8; ta.value = r.share; ta.setAttribute('aria-label', 'Message à envoyer'); ta.oninput = () => link(ta.value);
+      const c = btn('line', 'Copier', async () => {
+        let ok = true; try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+        c.textContent = ok ? 'Copié' : 'Sélectionné'; setTimeout(() => c.textContent = 'Copier', 2000);
+      });
+      side.append(el('section', 'share', el('h3', '', r.level === 'stop' ? 'Prévenez les autres' : 'À envoyer à un ami'), ta, el('div', 'acts', r.level === 'stop' ? null : wa, c)));
+    }
+    box.replaceChildren(verdict, el('div', 'in result', el('section', '', el('h3', '', 'Le message, phrase par phrase'), m.loose, m.box), side));
+    if (opt.focus) title.focus({ preventScroll: true });
+  }
+  // Passage animé d'un écran à l'autre, quand le navigateur le permet
+  function go(box, r, opt) {
+    const f = () => { render(box, r, opt); opt && opt.after && opt.after(r); };
+    document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches ? document.startViewTransition(f) : f();
+  }
+  root.UI = { render, go, message };
 })(self);

@@ -6,82 +6,74 @@
 <meta name="description" content="Collez une offre de bourse, de thèse, de stage ou d'emploi : date limite, financement, conditions cachées et signes d'arnaque. Gratuit, par Sakayo Tech.">
 <meta name="author" content="Sakayo Tech">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a1628">
+<meta name="theme-color" content="#2456f5">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toadoum.github.io/bourse-ou-piege/">
 <meta property="og:title" content="Bourse ou piège ?">
-<meta property="og:description" content="Vérifiez une offre de bourse, de thèse, de stage ou d'emploi avant de postuler.">
+<meta property="og:description" content="Collez l'offre reçue. L'outil montre les phrases qui doivent vous alerter.">
 <meta property="og:image" content="https://toadoum.github.io/bourse-ou-piege/icon.png">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=0.4.0">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0.5.0">
 <style>
-html{scroll-behavior:smooth;scroll-padding-top:16px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.bar{background:var(--navy);color:#fff}.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px;border-bottom:1px solid #24344f}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;margin-right:auto}.brand img{border:1px solid #3a4c6b;border-radius:8px}.brand small{display:block;font-weight:400;font-size:13px;color:#b9c7dd}
-.bar nav{display:flex;flex-wrap:wrap;gap:0 20px}.bar nav a{color:#dbe6f7;text-decoration:none;font-size:15px;line-height:44px}.bar nav a:hover{text-decoration:underline}
-.top{background:var(--navy);color:#fff}.top .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;padding-block:clamp(28px,5vw,60px)}
-.top h1{font-size:clamp(36px,6vw,54px)}.top .lead{margin-top:14px;color:#cbd8ec;font-size:17px}
-.beta{font:700 12px/1 Montserrat,system-ui,sans-serif;background:#ffc93c;color:#1d1500;border-radius:4px;padding:3px 6px;margin-left:4px;vertical-align:2px}
-.ticker{background:#1f63e0;color:#fff;display:flex;align-items:center;overflow:hidden}
-.track{display:flex;flex:1;overflow:hidden}.track ul{display:flex;flex:none;margin:0;padding:0;list-style:none;animation:defile 42s linear infinite}
-.track li{white-space:nowrap;padding:11px 26px;font-weight:700;font-size:15px;position:relative}.track li::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#ffc93c}
-.ticker:hover ul,.ticker.off ul{animation-play-state:paused}
-.ticker button{flex:none;min-height:44px;border-radius:0;font-size:14px;background:#184fb5;color:#fff;padding:0 16px}
+header{background:var(--blue);color:#fff}html[data-level=stop] header{background:var(--red)}html[data-level=care] header{background:var(--marker);color:var(--ink0)}html[data-level=care] .beta{background:var(--ink0);color:#fff}html[data-level=none] header,html[data-level=short] header{background:var(--mist);color:var(--ink)}html:is([data-level=none],[data-level=short]) header .brand svg path{fill:#2456f5}html:is([data-level=none],[data-level=short]) header .brand svg rect:first-of-type{fill:#fff}
+header .in{display:flex;align-items:center;gap:10px 22px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 20px/1 Display,Sans,sans-serif;letter-spacing:-.02em;text-decoration:none}.brand svg{width:34px;height:34px}
+.beta{font:600 14px/1 Sans,sans-serif;letter-spacing:0;background:var(--marker);color:var(--ink0);border-radius:99px;padding:5px 9px}
+header nav a{font-weight:600;text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline}
+.ask{background:var(--blue);color:#fff;padding-block:clamp(22px,4vw,56px) clamp(32px,5vw,72px);view-transition-name:zone}.done .verdict{view-transition-name:zone}
+.ask h1{font-size:clamp(52px,12.5vw,148px);line-height:.88;letter-spacing:-.045em}
+.ask .say{font-size:clamp(18px,2vw,23px);line-height:1.4;max-width:30em;margin:clamp(20px,3vw,40px) 0 26px}
+.box{background:#fff;color:var(--ink0);border-radius:28px;padding:8px 8px 10px}.box:focus-within{box-shadow:0 0 0 4px var(--marker)}
+.box textarea{width:100%;min-height:clamp(120px,20vh,190px);max-height:46vh;border:0;outline:0;background:none;resize:none;font:400 18px/1.5 Sans,system-ui,sans-serif;color:inherit;padding:16px 18px 8px;display:block;field-sizing:content}.box textarea::placeholder{color:#5a6883;opacity:1}
+.box div{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.box .soft{background:#e9effe;color:var(--ink0)}
+.ask .try{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:16px}.try button{font:600 16px Sans,sans-serif;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:44px;cursor:pointer}.try button:focus-visible{outline:3px solid var(--marker)}
+#info{font-size:15px;color:#dbe5ff;margin-top:4px}#info.err{color:var(--marker);font-weight:600}
+.tips{background:var(--ink0);color:#fff;display:flex;overflow:hidden;align-items:center}.track{display:flex;flex:1;overflow:hidden}.track ul{display:flex;flex:none;margin:0;padding:0;list-style:none;animation:defile 46s linear infinite}
+.track li{white-space:nowrap;font:600 clamp(20px,2.4vw,28px)/1 Display,Sans,sans-serif;letter-spacing:-.015em;padding:20px 28px}.track li:nth-child(even){color:var(--marker)}
+.tips.off ul,.track:hover ul{animation-play-state:paused}#pause{flex:none;width:52px;height:52px;margin:0 8px;border:0;border-radius:50%;background:#22355a;color:#fff;cursor:pointer;display:grid;place-items:center}#pause:focus-visible{outline:3px solid var(--marker)}
 @keyframes defile{to{transform:translateX(-100%)}}
-.demo{position:relative;overflow:hidden;margin-top:26px;background:#fff;color:#0a1628;border-radius:4px 18px 18px 18px;padding:18px 20px 16px;max-width:420px}
-.demo p+p{margin-top:8px}.demo strong{display:inline-block;margin-top:14px;background:#b3261e;color:#fff;border-radius:6px;padding:5px 12px;animation:pop .45s 4.2s cubic-bezier(.2,1.5,.4,1) backwards}
-.demo mark{background:linear-gradient(#ffc4bd,#ffc4bd) no-repeat 0/100% 100%;animation:peint .6s backwards}.demo mark:nth-of-type(1){animation-delay:1.1s}.demo mark:nth-of-type(2){animation-delay:1.9s}.demo p+p mark{animation-delay:2.9s}
-.ray{position:absolute;left:0;right:0;top:0;height:54px;background:linear-gradient(#1f63e000,#1f63e038);border-bottom:2px solid #1f63e0;transform:translateY(-60px);animation:ray 3.6s .4s ease-in-out}
-@keyframes ray{from{transform:translateY(-60px)}to{transform:translateY(240px)}}
-.top label{display:block;font-weight:700;margin-bottom:8px}.top textarea{border-color:#3b82f6;min-height:210px}
-.top .row{margin-top:14px}.top small{display:block;margin-top:14px;font-size:14px;color:#cbd8ec}
-.link{background:none;color:#a9c8ff;text-decoration:underline;padding:0 6px;font-weight:400;font-size:15px}
-@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.demo{display:none}}
-.sect{padding-block:clamp(36px,5vw,64px)}.sect h2{font-size:clamp(26px,4vw,36px)}.sect .lead{margin-top:10px;max-width:62ch;color:var(--soft)}
-.alt{background:var(--band)}
-.cases,.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px}
-.cases li,.steps li{border-top:3px solid var(--ink);padding-top:14px}.cases h3,.steps h3{font-size:18px;line-height:1.25}.cases p,.steps p{margin:8px 0;color:var(--soft);font-size:15px}.cases a{font-size:15px}
-.paid{margin-top:30px;max-width:72ch}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.cases li,.steps li,.sect h2{animation:monte both linear;animation-timeline:view();animation-range:entry 0% entry 90%}}}
+.sample{padding-block:clamp(40px,6vw,84px)}.sample .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 64px;align-items:start}.sample h2,.known h2,.paid h2{font-size:clamp(34px,5vw,60px)}.sample .in>div:first-child p{margin-top:16px;font-size:18px;color:var(--soft);max-width:26em}
+.done .ask,.done .sample{display:none}
+.known{padding-block:clamp(40px,6vw,84px);background:var(--mist)}.known h2{margin-bottom:26px}
+details{border-top:2px solid var(--ink)}details:last-of-type{border-bottom:2px solid var(--ink)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;font:600 clamp(20px,2.6vw,30px)/1.15 Display,Sans,sans-serif;letter-spacing:-.02em;padding:18px 0}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat;transition:transform .2s}details[open] summary::after{background-size:100% 3px,0 0;transform:rotate(180deg)}
+details p{padding:0 40px 22px 0;max-width:44em;font-size:18px}
+.paid{background:var(--marker);color:var(--ink0);padding-block:clamp(40px,6vw,76px)}.paid ol{margin:28px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 48px}.paid li{counter-increment:n;font-size:18px;display:grid;grid-template-columns:auto 1fr;gap:14px}.paid li::before{content:counter(n);font:700 44px/.9 Display,Sans,sans-serif}
+.how{padding-block:clamp(44px,7vw,100px)}.how p{font:500 clamp(24px,3.4vw,42px)/1.22 Display,Sans,sans-serif;letter-spacing:-.02em;max-width:24em;text-wrap:pretty}.how p+p{font:400 17px/1.5 Sans,sans-serif;letter-spacing:0;color:var(--soft);margin-top:22px;max-width:40em}
+footer{background:var(--ink0);color:#fff;padding-block:clamp(36px,5vw,64px) 26px}footer b{display:block;font:700 clamp(52px,13vw,168px)/.85 Display,Sans,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 26px;margin:28px 0 22px;padding:0}footer li a{display:inline-flex;gap:9px;align-items:center;min-height:46px;text-decoration:none;font-weight:600}footer li a:hover{text-decoration:underline}
+footer p{font-size:15px;color:#b9c8e8;max-width:60em}footer p+p{margin-top:6px}
+@media(max-width:820px){.sample .in{grid-template-columns:minmax(0,1fr)}header nav{display:none}.box .btn{flex:1}}
 @media (prefers-reduced-motion:reduce){.track{overflow-x:auto}.track ul+ul,#pause{display:none}}
-footer{background:var(--navy);color:#cbd8ec;padding-block:36px 28px;font-size:15px}footer .wrap>div{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between}
-footer b{color:#fff;font-size:18px;font-weight:800}footer p{max-width:46ch;margin-top:6px}
-footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:0;align-content:flex-start}footer .legal a{color:#a9c8ff}footer ul a{display:inline-flex;gap:8px;align-items:center;min-height:44px;color:#fff;text-decoration:none}footer ul a:hover{text-decoration:underline}
-footer .legal{margin-top:22px;padding-top:16px;border-top:1px solid #24344f;font-size:14px;max-width:none}
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrap"><a class="brand" href="#verifier"><img src="icon.png" width="38" height="38" alt=""><span>Bourse ou piège <i class="beta">Bêta</i><small>par Sakayo Tech</small></span></a>
-<nav aria-label="Sections"><a href="#arnaques">Arnaques signalées</a><a href="#methode">Méthode</a></nav></div></div>
-<div class="ticker" id="defile"><div class="track"><ul><li>Une vraie bourse ne se paie pas</li><li>Personne ne peut garantir un visa</li><li>Ne donnez jamais un code reçu par SMS</li><li>Cherchez toujours l'offre sur le site officiel</li><li>Pas de candidature ? Alors pas de sélection</li><li>Un vrai employeur ne demande pas de caution</li><li>Vérifiez la date limite et votre éligibilité</li></ul><ul aria-hidden="true"><li>Une vraie bourse ne se paie pas</li><li>Personne ne peut garantir un visa</li><li>Ne donnez jamais un code reçu par SMS</li><li>Cherchez toujours l'offre sur le site officiel</li><li>Pas de candidature ? Alors pas de sélection</li><li>Un vrai employeur ne demande pas de caution</li><li>Vérifiez la date limite et votre éligibilité</li></ul></div><button id="pause" type="button" aria-pressed="false">Pause</button></div>
-<header class="top" id="verifier"><div class="wrap">
-<div><h1>Bourse ou piège ?</h1>
-<p class="lead">Vérifiez une offre de bourse, de thèse, de stage ou d'emploi avant de postuler ou de payer.</p>
-<div class="demo" aria-hidden="true"><p>Bonjour, <mark class="flag">vous êtes sélectionné</mark> pour une bourse au Canada. <mark class="flag">Votre visa est garanti.</mark></p><p><mark class="flag">Payez 150 € par transfert</mark> avant vendredi.</p><i class="ray"></i><strong>3 signes d'alerte</strong></div></div>
-<div><label for="offre">Texte de l'offre</label>
-<textarea id="offre" rows="9" spellcheck="false" placeholder="Collez ici le message WhatsApp, l'e-mail ou l'annonce complète"></textarea>
-<div class="row"><button class="main" id="go" type="button">Vérifier l'offre</button><button class="ghost" id="clear" type="button">Effacer</button></div>
-<div class="row"><button class="link" id="ex1" type="button">Voir une arnaque</button><button class="link" id="ex2" type="button">Voir une offre normale</button></div>
-<small id="info"></small></div>
-</div></header>
-<main id="res" aria-live="polite"></main>
-<section class="sect alt" id="arnaques"><div class="wrap"><h2>Des arnaques déjà signalées</h2>
-<p class="lead">Ces cas ont été décrits par des médias et des équipes de vérification. Le même modèle revient souvent sous un autre nom.</p>
-<ul class="cases">
-<li><h3>Bourses canadiennes contre « frais de dossier »</h3><p>De fausses organisations annoncent une bourse, puis demandent 165 ou 295 dollars par virement ou Western Union.</p><a href="https://www.gabonreview.com/internet-les-arnaques-aux-bourses-detudes-ou-de-travail-au-canada/" target="_blank" rel="noopener">Lire l'enquête : Gabon Review</a></li>
-<li><h3>Faux portail d'emplois UNICEF</h3><p>Le site demande de partager le lien à 5 groupes WhatsApp ou 15 contacts. Aucun emploi derrière.</p><a href="https://www.saocheck.org/2026/01/05/faux-lunicef-na-pas-ouvert-de-portail-demplois-unicef-2025-2026/" target="_blank" rel="noopener">Lire l'enquête : SaoCheck, Tchad</a></li>
-<li><h3>200 bourses pour le Canada, au Sénégal</h3><p>Un e-mail imite la Direction des Bourses et réclame des frais par Mobile Money.</p><a href="https://fr.allafrica.com/stories/202602270936.html" target="_blank" rel="noopener">Lire l'enquête : AllAfrica</a></li>
-<li><h3>« Tout est offert, sauf l'enregistrement »</h3><p>Visa, billet et logement gratuits au Canada. Il reste juste des frais d'enregistrement à payer.</p><a href="https://africacheck.org/fr/fact-checks/meta-programme-fact-checks/canada-migration-%C3%A9migration-immigration-emploi-recrutement-arnaque-fraude-escroquerie-en-ligne" target="_blank" rel="noopener">Lire l'enquête : Africa Check</a></li>
-<li><h3>Fausse commission de bourses</h3><p>Une page Facebook s'invente un partenariat avec l'Université Laval et renvoie vers Messenger.</p><a href="https://africacheck.org/fr/fact-checks/meta-programme-fact-checks/fraude-bourses-detudes-canada-universite-laval-scam-quebec-page-facebook" target="_blank" rel="noopener">Lire l'enquête : Africa Check</a></li>
-<li><h3>Visa canadien gratuit</h3><p>Une page qui imite l'immigration canadienne promet un visa facile et gratuit.</p><a href="https://africacheck.org/fr/fact-checks/meta-programme-fact-checks/cette-offre-pour-lobtention-gratuite-dun-visa-canadien-est" target="_blank" rel="noopener">Lire l'enquête : Africa Check</a></li>
-</ul>
-<p class="paid"><b>Vous avez déjà payé ?</b> Appelez tout de suite votre banque ou votre opérateur de mobile money pour demander le blocage. Gardez les messages, les numéros et les reçus, puis portez plainte.</p></div></section>
-<section class="sect" id="methode"><div class="wrap"><h2>Comment l'outil travaille</h2>
-<ul class="steps"><li><h3>Il lit le texte</h3><p>Des règles cherchent des formules connues, en français et en anglais. Ce travail se fait dans votre navigateur.</p></li>
-<li><h3>Il montre la preuve</h3><p>Chaque alerte cite la phrase qui l'a déclenchée. Vous pouvez juger vous-même.</p></li>
-<li><h3>Il ne promet rien</h3><p>Il peut se tromper ou manquer une arnaque. Il ne dit jamais qu'une offre est sûre. Retrouvez toujours l'offre sur le site officiel.</p></li></ul></div></section>
-<footer><div class="wrap"><div><div><b>Sakayo Tech</b><p>IA, bourses et doctorat, expliqués simplement aux étudiants africains francophones.</p></div>
+<header><div class="in"><a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 8h38a18 18 0 0 1 18 18v12a18 18 0 0 1-18 18H22A18 18 0 0 1 4 38z" fill="#fff"/><rect x="15" y="19" width="26" height="7" rx="3.5" fill="#2456f5"/><rect x="12" y="32" width="39" height="13" rx="3" fill="#ffe14d"/><rect x="16" y="35" width="24" height="7" rx="3.5" fill="#0a1628"/></svg>Sakayo Tech</a><nav><a href="#arnaques">Arnaques connues</a></nav><span class="beta">Version bêta</span></div></header>
+<main>
+<section class="ask"><div class="in">
+<h1>Bourse ou piège ?</h1>
+<p class="say">Collez l'offre que vous avez reçue. L'outil montre les phrases qui doivent vous alerter.</p>
+<form class="box" id="form"><textarea id="offre" rows="4" spellcheck="false" aria-label="Texte de l'offre" aria-describedby="info" placeholder="Message WhatsApp, e-mail ou annonce : bourse, thèse, stage, emploi"></textarea>
+<div><button class="btn soft" id="coller" type="button">Coller</button><button class="btn blue" id="go" type="submit">Vérifier l'offre</button></div></form>
+<div class="try"><button id="ex1" type="button">Essayer avec une arnaque</button><button id="ex2" type="button">Essayer avec une offre normale</button></div>
+<p id="info" role="status"></p>
+</div></section>
+<div id="res"></div>
+<div class="tips" id="defile"><div class="track"><ul><li>Une vraie bourse ne se paie pas</li><li>Personne ne peut garantir un visa</li><li>Ne donnez jamais un code reçu par SMS</li><li>Cherchez toujours l'offre sur le site officiel</li><li>Pas de candidature ? Alors pas de sélection</li><li>Un vrai employeur ne demande pas de caution</li><li>Vérifiez la date limite et votre éligibilité</li></ul><ul aria-hidden="true"><li>Une vraie bourse ne se paie pas</li><li>Personne ne peut garantir un visa</li><li>Ne donnez jamais un code reçu par SMS</li><li>Cherchez toujours l'offre sur le site officiel</li><li>Pas de candidature ? Alors pas de sélection</li><li>Un vrai employeur ne demande pas de caution</li><li>Vérifiez la date limite et votre éligibilité</li></ul></div><button id="pause" type="button" aria-label="Arrêter le défilement"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button></div>
+<section class="sample"><div class="in"><div><h2>Il lit entre les lignes</h2><p>Chaque alerte est accrochée à la phrase qui l'a déclenchée. Vous voyez pourquoi, et vous décidez.</p><p>Ce message est un exemple inventé.</p></div><div id="demo"></div></div></section>
+<section class="known" id="arnaques"><div class="in"><h2>Déjà vues, déjà signalées</h2>
+<details open name="cas"><summary>Bourses canadiennes contre « frais de dossier »</summary><p>De fausses organisations annoncent une bourse, puis demandent 165 ou 295 dollars par virement ou Western Union. <a href="https://www.gabonreview.com/internet-les-arnaques-aux-bourses-detudes-ou-de-travail-au-canada/" target="_blank" rel="noopener">Lire l'enquête de Gabon Review</a></p></details>
+<details name="cas"><summary>Faux portail d'emplois UNICEF</summary><p>Le site demande de partager le lien à 5 groupes WhatsApp ou 15 contacts. Aucun emploi derrière. <a href="https://www.saocheck.org/2026/01/05/faux-lunicef-na-pas-ouvert-de-portail-demplois-unicef-2025-2026/" target="_blank" rel="noopener">Lire l'enquête de SaoCheck, Tchad</a></p></details>
+<details name="cas"><summary>200 bourses pour le Canada, au Sénégal</summary><p>Un e-mail imite la Direction des Bourses et réclame des frais par Mobile Money. <a href="https://fr.allafrica.com/stories/202602270936.html" target="_blank" rel="noopener">Lire l'enquête de AllAfrica</a></p></details>
+<details name="cas"><summary>« Tout est offert, sauf l'enregistrement »</summary><p>Visa, billet et logement gratuits au Canada. Il reste juste des frais d'enregistrement à payer. <a href="https://africacheck.org/fr/fact-checks/meta-programme-fact-checks/canada-migration-%C3%A9migration-immigration-emploi-recrutement-arnaque-fraude-escroquerie-en-ligne" target="_blank" rel="noopener">Lire l'enquête de Africa Check</a></p></details>
+<details name="cas"><summary>Fausse commission de bourses</summary><p>Une page Facebook s'invente un partenariat avec l'Université Laval et renvoie vers Messenger. <a href="https://africacheck.org/fr/fact-checks/meta-programme-fact-checks/fraude-bourses-detudes-canada-universite-laval-scam-quebec-page-facebook" target="_blank" rel="noopener">Lire l'enquête de Africa Check</a></p></details>
+<details name="cas"><summary>Visa canadien gratuit</summary><p>Une page qui imite l'immigration canadienne promet un visa facile et gratuit. <a href="https://africacheck.org/fr/fact-checks/meta-programme-fact-checks/cette-offre-pour-lobtention-gratuite-dun-visa-canadien-est" target="_blank" rel="noopener">Lire l'enquête de Africa Check</a></p></details>
+</div></section>
+<section class="paid"><div class="in"><h2>Vous avez déjà payé ?</h2><ol><li>Appelez tout de suite votre banque ou votre opérateur de mobile money, et demandez le blocage.</li><li>Gardez les messages, les numéros et les reçus.</li><li>Portez plainte, et prévenez vos proches.</li></ol></div></section>
+<section class="how"><div class="in"><p>L'outil peut se tromper ou manquer une arnaque. Il ne dit jamais qu'une offre est sûre.</p><p>Des règles cherchent des formules connues, en français et en anglais, dans votre navigateur. Si vous le demandez, une IA relit le message. Dans tous les cas, retrouvez l'offre sur le site officiel avant de payer ou d'envoyer un document.</p></div></section>
+</main>
+<footer><div class="in"><b>Sakayo Tech</b>
 <ul aria-label="Réseaux sociaux">
 <li><a href="https://www.facebook.com/sakayo.toadoum16/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg>Facebook</a></li>
 <li><a href="https://www.youtube.com/@sakayotech" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>YouTube</a></li>
@@ -89,12 +81,13 @@ footer .legal{margin-top:22px;padding-top:16px;border-top:1px solid #24344f;font
 <li><a href="https://www.linkedin.com/in/toadoum" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a></li>
 <li><a href="https://x.com/ToadoumSari" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">  <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>X</a></li>
 <li><a href="https://github.com/Toadoum" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a></li>
-</ul></div>
-<p class="legal">© <span id="an">2026</span> Sakayo Tech. Tous droits réservés. Outil d'information gratuit, sans lien avec les organismes cités.<br>Version bêta : l'outil est encore en test et peut se tromper. <a href="https://github.com/Toadoum/bourse-ou-piege/issues" target="_blank" rel="noopener">Signaler une erreur</a></p></div></footer>
-<script src="config.js?v=0.4.0"></script><script src="engine.js?v=0.4.0"></script><script src="ai.js?v=0.4.0"></script><script src="ui.js?v=0.4.0"></script>
+</ul>
+<p>© <span id="an">2026</span> Sakayo Tech. Tous droits réservés. Outil d'information gratuit, sans lien avec les organismes cités.</p>
+<p>Version bêta, encore en test. <a href="https://github.com/Toadoum/bourse-ou-piege/issues" target="_blank" rel="noopener">Signaler une erreur</a></p></div></footer>
+<script src="config.js?v=0.5.0"></script><script src="engine.js?v=0.5.0"></script><script src="ai.js?v=0.5.0"></script><script src="ui.js?v=0.5.0"></script>
 <script>
 {
-const $ = i => document.getElementById(i);
+const $ = i => document.getElementById(i), page = document.documentElement;
 const EX = {
 ex1: `Félicitations ! Vous avez été sélectionné pour une bourse complète au Canada, niveau licence et master.
 Votre visa est garanti. Pour valider votre dossier, payez 150 € de frais de traitement par Western Union sous 48 heures.
@@ -105,17 +98,27 @@ Bourse de 1 750 £ par mois pendant trois ans. Funding covers Home fees only.
 Le candidat doit avoir un master en informatique et un score IELTS de 6.5.
 Dossier : CV, lettre de motivation, relevés de notes et deux lettres de recommandation.
 Date limite : 15 mars 2027. Aucun frais de dossier n'est demandé.`};
-const PRIVE = "Votre texte reste dans votre navigateur" + (CONFIG.AI_URL ? ", sauf si vous demandez l'analyse par l'IA." : " : rien n'est envoyé.");
-const check = () => UI.render($('res'), Checker.analyze($('offre').value));
-const show = k => { $('offre').value = EX[k]; $('info').textContent = 'Exemple inventé. ' + PRIVE; check(); };
-$('go').onclick = () => { check(); $('res').scrollIntoView(); };
-$('clear').onclick = () => { $('offre').value = ''; $('res').replaceChildren(); $('info').textContent = PRIVE; $('offre').focus(); };
-$('ex1').onclick = () => show('ex1'); $('ex2').onclick = () => show('ex2');
-$('offre').oninput = () => $('info').textContent = PRIVE;
-$('offre').addEventListener('paste', () => setTimeout(check));
+const PRIVE = "Votre texte reste dans votre navigateur" + (CONFIG.AI_URL ? ", sauf si vous demandez l'avis de l'IA." : ".");
+const info = (t, err) => { $('info').textContent = t; $('info').classList.toggle('err', !!err); };
+const after = r => { page.classList.add('done'); page.dataset.level = r.level; if (!r.ai) scrollTo(0, 0); };
+const back = () => { const f = () => { page.classList.remove('done'); delete page.dataset.level; $('res').replaceChildren(); scrollTo(0, 0); }; document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches ? document.startViewTransition(f) : f(); };
+const reset = () => { $('offre').value = ''; info(PRIVE); if (history.state && history.state.r) history.back(); else back(); setTimeout(() => $('offre').focus(), 350); };
+const check = () => {
+  const t = $('offre').value; if (!t.trim()) { info("Collez d'abord le texte de l'offre.", true); $('offre').focus(); return; }
+  if (!(history.state && history.state.r)) history.pushState({ r: 1 }, '');
+  UI.go($('res'), Checker.analyze(t), { reset, after, focus: true });
+};
+addEventListener('popstate', back);
+if (history.state && history.state.r) history.replaceState(null, '');
+$('form').onsubmit = e => { e.preventDefault(); check(); };
+$('coller').onclick = async () => { try { $('offre').value = await navigator.clipboard.readText(); info(PRIVE); } catch (e) { info('Appuyez longuement dans la zone blanche, puis choisissez Coller.', true); } $('offre').focus(); };
+for (const k of ['ex1', 'ex2']) $(k).onclick = () => { $('offre').value = EX[k]; check(); };
+$('offre').oninput = () => info(PRIVE);
+$('pause').onclick = () => { const off = $('defile').classList.toggle('off'); $('pause').setAttribute('aria-label', off ? 'Reprendre le défilement' : 'Arrêter le défilement'); $('pause').firstElementChild.firstElementChild.setAttribute('d', off ? 'M4 2l12 7-12 7z' : 'M3 2h4v14H3zM11 2h4v14h-4z'); };
 $('an').textContent = Math.max(2026, new Date().getFullYear());
-$('pause').onclick = () => { const off = $('defile').classList.toggle('off'); $('pause').textContent = off ? 'Reprendre' : 'Pause'; $('pause').setAttribute('aria-pressed', off); };
-show('ex1');
+info(PRIVE);
+const d = UI.message(Checker.analyze("Félicitations, vous avez été sélectionné pour une bourse complète au Canada !\nPayez 150 € de frais de traitement par Western Union.\nLes candidats doivent avoir moins de 30 ans."));
+$('demo').append(d.box);
 }
 </script>
 </body>
