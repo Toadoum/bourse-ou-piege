@@ -21,4 +21,31 @@ T('whatsapp après un e-mail', () => assert(run("Bourse de master en France. Con
 T('trop court', () => assert.equal(run("bonjour").level, 'short'));
 T('vide et grand texte', () => { run(''); const t = Date.now(); run('Bourse de master en France, 500 € par mois. Date limite 3 mars 2027.\n'.repeat(800)); assert(Date.now() - t < 1500, 'lent ' + (Date.now() - t)); });
 T('texte reconstitué', () => { const r = run("İstanbul œuvre 𝒳 bourse master.\nDate limite : 3 mars 2027 en Turquie"); assert.equal(r.marks.map(m => r.text.slice(m.a, m.b)).join(''), r.text); assert.equal(F(r, 'deadline').value, '3 mars 2027'); });
+T('page université, anglais', () => {
+  const r = run(`Scholarship terms
+For applicants who want an M.Sc. or Ph.D. for the Fall 2027 semester in Egypt.
+African Countries (Except for Egypt)
+You must have a current home address in an African country.
+Endorsement by your institution is required, so that you return to home institutions later.
+This fully funded scholarship covers:
+Tuition fees
+Accommodation
+Monthly stipend
+Medical care
+Flight ticket
+A progress report goes to the sponsor, with the student's transcript.
+Students are not allowed to work elsewhere.`, { url: 'https://uni.edu.eg/scholarships?fbclid=abc', links: [{ text: 'Procedures and deadlines', url: 'https://uni.edu.eg/deadlines' }, { text: 'Required documents', url: 'https://uni.edu.eg/documents' }, { text: 'Deadlines', url: 'javascript:alert(1)' }] });
+  assert.equal(r.level, 'none', JSON.stringify(r.flags));
+  assert.equal(F(r, 'level').value, 'Master, Doctorat'); assert.equal(F(r, 'intake').value, 'automne 2027'); assert.equal(F(r, 'docs').value, '');
+  assert(/logement.*voyage.*santé/.test(F(r, 'funding').value), F(r, 'funding').value);
+  const l = r.traps.map(t => t.label).join('|'); for (const x of ['nationalité', 'résidence', 'Retour', 'Accord', 'Pas de travail']) assert(l.includes(x), x + ' / ' + l);
+  assert.deepEqual(r.links.map(x => x.url), ['https://uni.edu.eg/deadlines', 'https://uni.edu.eg/documents']); assert(/bon signe/.test(r.advice)); assert(!/fbclid/.test(r.share) && r.share.includes('uni.edu.eg/scholarships\n'), r.share);
+});
+T('faux edu', () => assert(!/bon signe/.test(run('Bourse de master en France', { url: 'https://uni.edu.com-bourse.xyz/' }).advice)));
+const TABLE = sep => ['Dates and deadlines', '1', 'Application Submission', 'November 8, 2026 - January 10, 2027', '2', 'Primary Screening', 'February 15, 2027', '4', 'Result announcement', 'March 31, 2027', '5', 'Deadline to receive the original certificates', 'April 29, 2027', '6', 'Arrival', 'September 11, 2027'].join(sep);
+T('calendrier : candidature avant certificats', () => { for (const sep of ['\n', '\n\n', '\n\t\n']) { const r = run(TABLE(sep)); assert.equal(F(r, 'deadline').value, '10 janvier 2027', JSON.stringify(sep) + JSON.stringify(F(r, 'deadline'))); }
+  const row = run("Calendar\n1\tApplication Submission\tNovember 8, 2026 - January 10, 2027\n5\tDeadline to receive certificates\tApril 29, 2027"); assert.equal(F(row, 'deadline').value, '10 janvier 2027'); });
+T('candidature passée, certificats futurs', () => assert(/passée/.test(F(run("Application submission\nNovember 8, 2026 - December 10, 2026\nDeadline to receive certificates\nApril 29, 2027"), 'deadline').note)));
+T('seulement une étape suivante', () => { const f = F(run("Deadline to receive the original certificates: April 29, 2027. Master in Egypt."), 'deadline'); assert.equal(f.value, ''); assert(/étape/.test(f.note)); });
+T('période en français', () => assert.equal(F(run("Candidatures du 8 novembre 2026 au 10 janvier 2027 pour un master au Maroc."), 'deadline').value, '10 janvier 2027'));
 console.log(n + ' tests réussis');

@@ -1,0 +1,17 @@
+{
+  "name": "bourse-ou-piege-ia",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "ai": { "binding": "AI" },
+  // Le texte des utilisateurs n'est pas journalisé
+  "observability": { "enabled": false },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://toadoum.github.io",
+    "MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  // 6 analyses par minute et par connexion, 40 par minute au total (par centre Cloudflare)
+  "ratelimits": [
+    { "name": "PER_USER", "namespace_id": "4101", "simple": { "limit": 6, "period": 60 } },
+    { "name": "GLOBAL", "namespace_id": "4102", "simple": { "limit": 40, "period": 60 } }
+  ]
+}

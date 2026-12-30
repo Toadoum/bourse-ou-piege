@@ -2,22 +2,49 @@
 
 Paste a scholarship, PhD, internship or job offer. The page shows the deadline, the funding, the hidden conditions, the scam signs, and a message ready to share.
 
-French interface. It reads offers in French and English.
+French interface. It reads offers in French and English. By Sakayo Tech.
 
 **Web page:** https://toadoum.github.io/bourse-ou-piege/
 
 ## How it works
 
-- Everything runs in the browser. The text of the offer is never sent anywhere.
-- No server, no account, no build step.
-- `engine.js` holds the rules, `ui.js` shows the result, `index.html` is the page.
+1. **Rules** (`engine.js`) run in the browser. No server, no cost. Every alert quotes the sentence behind it.
+2. **AI** (`ai.js` + `ai/`) is an optional second reading, only when the user asks for it.
 
-## Run it
+The AI can add an alert. It can never remove one. Each point it adds must quote a passage that is really in the text, or it is dropped. Phone numbers and e-mail names are masked before sending.
 
-Open `index.html` in a browser. To run the tests: `node test/test.js`.
+## Turn on the AI
+
+The service runs on Cloudflare Workers AI. It needs a Cloudflare account, but no API key. On the free Workers plan it stops at the daily free limit instead of charging.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Toadoum/bourse-ou-piege/tree/main/ai)
+
+Or from a terminal:
+
+```sh
+cd ai
+npm install
+npx wrangler login
+npx wrangler deploy
+```
+
+Then put the address of the service in `config.js` (`AI_URL`) and push. While `AI_URL` is empty, the AI button is hidden.
+
+Limits (6 readings per minute per connection, 40 in total) and the model are in `ai/wrangler.jsonc`.
+
+## Tests
+
+```sh
+node test/test.js         # rules
+node test/run-corpus.js   # real offers and scams
+node test/test-ai.mjs     # AI service and its checks
+```
+
+`test/corpus.js` holds the offers. Scam messages are rewritten from cases reported by the press and fact-checkers. Add every missed scam there.
 
 ## Limits
 
-- It finds known words and phrases. It can miss a scam or raise a false alert.
-- It never says that an offer is safe. Always check the official site.
-- It does not read images.
+- It can miss a scam or raise a false alert. It never says that an offer is safe.
+- It does not read images and does not check whether the offer exists on the official site.
+
+© 2026 Sakayo Tech. All rights reserved. Social icons: Bootstrap Icons (MIT).

@@ -1,23 +1,26 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1220);--ink:light-dark(#0a1628,#eef3fb);--soft:light-dark(#4a5870,#a9b7cc);--line:light-dark(#d5dce8,#26344b);--field:light-dark(#fff,#101c30);
---blue:#1f63e0;--fact:light-dark(#d3e3ff,#1b3f7d);--trap:light-dark(#ffe39a,#6a4a05);--flag:light-dark(#ffc4bd,#8a231b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1220);--ink:light-dark(#0a1628,#eef3fb);--soft:light-dark(#46546b,#a9b7cc);--line:light-dark(#dbe1eb,#26344b);--field:light-dark(#fff,#101c30);--band:light-dark(#f1f4f9,#0e192b);
+--navy:#0a1628;--blue:#1f63e0;--fact:light-dark(#d3e3ff,#1b3f7d);--trap:light-dark(#ffe39a,#6a4a05);--flag:light-dark(#ffc4bd,#8a231b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+a{color:light-dark(#1a55c4,#8db8ff);overflow-wrap:anywhere}
 button{font:700 16px Montserrat,system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:8px;border:2px solid transparent;cursor:pointer}
-button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
-.main{background:var(--blue);color:#fff}.main:hover{background:#1853c4}
+button:disabled{opacity:.65;cursor:default}
+button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+.main{background:var(--blue);color:#fff}.main:not(:disabled):hover{background:#1853c4}
 .ghost{background:none;color:inherit;border-color:currentColor}
 textarea{width:100%;font:16px/1.5 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:8px;padding:14px;resize:vertical;display:block}
+section>textarea{margin-bottom:12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .verdict{padding-block:26px;color:#fff;background:#3d4c66}
-.verdict h2{font-size:clamp(26px,5vw,44px)}.verdict p{margin-top:8px;max-width:60ch}
+.verdict h2{font-size:clamp(26px,5vw,42px)}.verdict p{margin-top:8px;max-width:60ch}
 .verdict.stop{background:#b3261e}.verdict.care{background:#ffc93c;color:#1d1500}.verdict.none{background:#1f63e0}
 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px 48px;padding-block:34px}
-.cols h3,.share h3{font-size:20px;font-weight:800;margin-bottom:12px}
+.cols h3{font-size:20px;font-weight:800;margin-bottom:12px}
 .cols section+section{margin-top:32px}
 .item{padding:13px 0;border-top:1px solid var(--line)}
 .item b{display:block}.item p{color:var(--soft);font-size:15px}
@@ -28,5 +31,7 @@ div.fact{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 12px;pad
 .src{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:14px}
 mark{color:inherit;border-radius:3px;padding:1px 0}mark.fact{background:var(--fact)}mark.trap{background:var(--trap)}mark.flag{background:var(--flag)}
 .key{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin-bottom:10px}.key mark{padding:2px 8px}
-section>textarea{margin-bottom:12px}
+.ia{background:var(--band);border-radius:8px;padding:20px}
+.ia p{max-width:62ch}.ia .soft{color:var(--soft);font-size:14px;margin-top:10px}.ia button{margin-top:14px}
+.ia ul{margin:8px 0 0;padding-left:20px}.ia .item:first-of-type{margin-top:12px}.ia h4{margin:16px 0 0;font-size:16px}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
