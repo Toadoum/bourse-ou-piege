@@ -39,7 +39,7 @@
 
     // Phrase complète autour d'une position
     const cuts = [0];
-    for (const m of text.matchAll(/\n+|[.!?…]+(?=\s+[^a-zà-ÿ\s])|(?<=[a-zà-ÿ0-9]{3})[.!?](?=[A-ZÀ-Þ][a-zà-ÿ]{2})/g)) cuts.push(m.index + m[0].length);
+    for (const m of text.matchAll(/\n+|[.!?…]+(?=\s+[^a-zà-ÿ\s])|(?<=[a-zà-ÿ0-9]{3})[.!?](?=[A-ZÀ-Þ][a-zà-ÿ'’ ])/g)) cuts.push(m.index + m[0].length);
     cuts.push(text.length);
     const span = i => {
       let a = 0, b = text.length;
