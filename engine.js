@@ -121,13 +121,15 @@ return /\bby (?:the )?$/.test(n.slice(Math.max(0, x.i - 8), x.i)) || re(DL).test
     } else facts.push({ key: 'deadline', label: 'Date limite', value: '', note: dl.length ? `Date de candidature non trouvée. Le ${dl[0].text} concerne une étape suivante` : 'Non trouvée dans le texte' });
 
     /* ---------- Frais, paiement, promesses ---------- */
-    const PAY = 'payer|payez|paiement|regler|reglez|verser|versez|versement|envoyer|envoyez|acquitter|deposer|deposez|pay|payment|send|transfer|deposit';
+    const PAY = 'transferer|transferez|payer|payez|paiement|regler|reglez|verser|versez|versement|envoyer|envoyez|acquitter|deposer|deposez|pay|payment|send|transfer|deposit';
     const CUR = '(?:€|₦|ngn|eur|euros?|\\$|usd|dollars?|£|gbp|pounds?|livres sterling|chf|cad|f ?cfa|fcfa|xaf|xof|francs?|f)';
     const money = () => [...n.matchAll(new RegExp(`(?:[€$£₦] ?\\d[\\d .,]*\\d|\\d[\\d .,]*(?: ?${CUR})(?![a-z]))`, 'g'))].map(m => ({ i: m.index, e: m.index + m[0].length, v: text.substr(m.index, m[0].length).trim() }));
     const fees = all("frais (?:de |d')(?:dossier|traitement|candidature|deblocage|assurance|visa|transfert|activation|reservation|legalisation|gestion|enregistrement|timbre|quittance)|(?:application|processing|registration|release|activation|visa|administrative|handling) fees?").filter(h => !negated(h));
     const methods = all('western union|moneygram|ria money|mobile money|airtel money|moov money|orange money|mtn momo|wave|bitcoins?|btc|usdt|crypto-?(?:monnaies?|currency)?|cartes? prepayees?|gift cards?|cartes? pcs|transcash|neosurf').filter(h => !negated(h) && (h.m[0] !== 'wave' || has(span(h.i), PAY)));
-    const won = all("(?:vous avez ete|vous etes|you have been|you are|you were)(?: [a-z]+)? (?:selectionnee?s?|retenue?s?|choisie?s?|selected|awarded|chosen)|(?:vous avez|you have) (?:gagne|obtenu|won)|(?:candidature|dossier|demande)[^.\\n]{0,60} (?:est|a ete) (?:accepte|retenu|valide)e?|vous (?:a )?attribue|(?:grant|scholarship|award|prize|fund)s?[^.\\n]{0,40} (?:has been |is |was )?(?:approved|awarded|allocated)[^.\\n]{0,20}(?:you\\b|your name)|dear (?:beneficiary|winner)|cher (?:laureat|beneficiaire|gagnant)|votre nom (?:est sorti|a ete tire)|(?:vous a|has) (?:attribue|awarded you)").filter(h => {
-      const s = span(h.i); return !negated(h) && !/(?<![a-z])(si|if|once|lorsque|quand|when|apres|after|une fois|que)(?![a-z])/.test(n.slice(Math.max(s.a, h.i - 40), h.i));
+    const won = all("(?:vous avez ete|vous etes|tu as ete|tu es|you have been|you are|you were)(?: [a-z]+)? (?:selectionnee?s?|retenue?s?|choisie?s?|selected|awarded|chosen)|(?:vous avez|you have) (?:gagne|obtenu|won)|(?:candidature|dossier|demande)[^.\\n]{0,60} (?:est|a ete) (?:accepte|retenu|valide)e?|vous (?:a )?attribue|(?:grant|scholarship|award|prize|fund)s?[^.\\n]{0,40} (?:has been |is |was )?(?:approved|awarded|allocated)[^.\\n]{0,20}(?:you\\b|your name)|dear (?:beneficiary|winner)|cher (?:laureat|beneficiaire|gagnant)|votre nom (?:est sorti|a ete tire)|(?:vous a|has) (?:attribue|awarded you)").filter(h => {
+      const s = span(h.i), pre = n.slice(Math.max(s.a, h.i - 40), h.i);
+      // « je te confirme que tu es retenu » est une annonce, « dès que vous êtes retenu » ne l'est pas
+      return !negated(h) && !/(?<![a-z])(si|if|once|lorsque|quand|when|apres|after|une fois|que)(?![a-z])/.test(pre.replace(/(?:confirm|inform|annonc|signal|notifi)\w*(?: \w+){0,2} que(?![a-z])/, ''));
     });
     const paidFees = fees.filter(h => { const s = span(h.i); return has(s, PAY) || money().some(m => m.i >= s.a && m.i < s.b); });
     const paidMethods = methods.filter(h => has(span(h.i), PAY));
@@ -167,9 +169,14 @@ return /\bby (?:the )?$/.test(n.slice(Math.max(0, x.i - 8), x.i)) || re(DL).test
     if (kit.length) flag('high', 'Il faut acheter quelque chose pour commencer', "Un employeur fournit le matériel. Il ne le vend pas.", kit[0]);
     const secrecy = all("(?:en |avec )?toute discretion|discretement|places? reservees?[^.\\n]{0,40}(?:contact|paiement|payer)|n'en parlez (?:a personne|pas)|keep (?:it|this) (?:secret|confidential)|do not tell").filter(h => !negated(h) || /discr|parlez|secret|tell/.test(h.m[0]));
     if (secrecy.length) flag('high', 'On vous demande de rester discret', "Un vrai concours ou une vraie bourse est public. Acheter une place est une fraude.", secrecy[0]);
+    // Le faux avocat ou notaire qui « attribue » une bourse
+    const lawyer = !/bourses?|scholarships?|heritage|inheritance|visa/.test(n) ? [] : all("je suis[^.\\n]{0,80}(?:avocat|notaire|huissier)|i am[^.\\n]{0,60}(?:lawyer|barrister|attorney|notary)|cabinet (?:juridique|notarial|d'avocats?)|(?:seul|unique)[^.\\n]{0,30}(?:avocat|notaire)|(?:avocat|notaire)[^.\\n]{0,60}(?:office des bourses|direction des bourses)").filter(h => !negated(h));
+    if (lawyer.length) flag(won.length || paidFees.length || methods.length ? 'high' : 'mid', "Un avocat ou un notaire dit gérer l'offre", "Une bourse est donnée par une université, un ministère ou une fondation. Un avocat ne l'attribue pas.", lawyer[0]);
+    const idProof = all("(?:copie|scan|photo)s?[^.\\n]{0,30} (?:mes|ma|mon)(?: [a-z']+){0,3} ?(?:d'identite|identite|passeport|professionnelle)|(?:copy|scan|photo)[^.\\n]{0,15} my (?:id|passport|identity)").filter(h => !negated(h));
+    if (idProof.length) flag('mid', "On vous envoie une pièce d'identité pour vous rassurer", "Elle peut être volée ou fausse. Elle ne prouve rien.", idProof[0]);
     const orig = all("(?:recuperer|remettre|remettez|garder|envoy\\w+|collect|hand over|send)[^.\\n]{0,40}(?:originaux|original (?:passport|documents|diplomas?|certificates?)|passeport original)").filter(h => !negated(h));
     if (orig.length) flag('mid', 'On veut vos documents originaux', "Donnez des copies. Ne remettez un original qu'à une ambassade ou à l'établissement, contre un reçu.", orig[0]);
-    const urgent = all("(?:sous|dans les|dans un delai de|within|in the next) (?:24|48|72) ?(?:heures|h|hours)|places? (?:tres )?limitees?|limited (?:slots|spots|seats)|urgent|derniere chance|last chance|act now");
+    const urgent = all("(?:sous|dans les|dans un delai de|within|in the next) (?:24|48|72) ?(?:heures|h|hours)|places? (?:tres )?limitees?|limited (?:slots|spots|seats)|urgent|toute urgence|au plus vite|derniere chance|last chance|act now");
     if (urgent.length && (paidFees.length || won.length || methods.length || g.length)) flag('mid', 'On vous presse', 'La pression sert à vous empêcher de vérifier. Prenez le temps.', urgent[0]);
 
     /* ---------- Contacts et liens ---------- */
@@ -204,7 +211,7 @@ return /\bby (?:the )?$/.test(n.slice(Math.max(0, x.i - 8), x.i)) || re(DL).test
     const uniq = (list, ok = () => true) => { const o = []; for (const [name, p] of list) { const h = all(p).filter(ok)[0]; if (h) o.push({ name, h }); } return o; };
     const paidAt = [...paidFees, ...paidMethods].map(h => span(h.i).a);
     const funds = [];
-    const full = all("entierement financee?s?|financement (?:complet|integral|total)|bourses? completes?|fully[- ]funded|full scholarships?|full funding|prise? en charge (?:complete|totale|integrale)").filter(h => !negated(h));
+    const full = all("entierement financee?s?|financement (?:complet|integral|total)|bourses? completes?|fully[- ]funded|full scholarships?|full funding|prise? en charge (?:complete|totale|integrale)|prise?s? en charge par l'etat").filter(h => !negated(h));
     if (full.length) funds.push({ v: 'Financement complet annoncé', h: full[0] });
     const freeCourse = all("free (?:online )?(?:[a-z]+ )?(?:course|training)|(?:course|programme|program) is (?:completely )?free|(?:cours|formation|inscription|candidature) (?:est )?gratuite?|free of charge").filter(h => !negated(h, false));
     if (freeCourse.length) funds.push({ v: 'Gratuit, selon le texte', h: freeCourse[0] });
@@ -231,7 +238,7 @@ return /\bby (?:the )?$/.test(n.slice(Math.max(0, x.i - 8), x.i)) || re(DL).test
 
     /* ---------- Pièges d'éligibilité ---------- */
     const T = (p, label, advice, ok) => { const h = all(p).filter(ok || (() => true))[0]; if (h) trap(label, advice, h); };
-    T("ressortissants?|nationalit[ey]|african (?:countr(?:y|ies)|nationals?|applicants?|students?)|pays africains?|etudiants? africains?|nationals? (?:of|from)|citizens?(?:hip)?|citoyens?|citoyennete|(?:eu|eea|uk) (?:nationals?|residents?)|etudiants? (?:originaires|venant) d\\w+|pays eligibles|eligible countries", 'Condition de nationalité', 'Vérifiez que votre pays est bien dans la liste.');
+    T("ressortissants?|nationalit[ey]|african (?:countr(?:y|ies)|nationals?|applicants?|students?)|pays africains?|etudiants? africains?|nationals? (?:of|from)|citizens?(?:hip)?|citoyens?|citoyennete|(?:eu|eea|uk) (?:nationals?|residents?)|etudiants? (?:originaires|venant) d\\w+|pays eligibles|eligible countries", 'Condition de nationalité', 'Vérifiez que votre pays est bien dans la liste.', h => !/(?:double|ma|la double) $/.test(n.slice(Math.max(0, h.i - 8), h.i)));
     T("(?:current )?(?:home )?address in|(?:reside|residing|resident|living) in|resider (?:en|au|dans)|residant (?:en|au|dans)", 'Condition de résidence', "Vérifiez où vous devez habiter au moment de postuler.", h => !/mobility|36|months/.test(n.slice(span(h.i).a, span(h.i).b)));
     T("home (?:tuition )?fees?(?: (?:status|rate|level|only))?|uk home|home students?", 'Règle « Home fee »', "Au Royaume-Uni, le financement couvre parfois seulement les frais des étudiants locaux. La différence peut rester à votre charge.");
     T("mobility rule|regle de mobilite|(?:12|douze|twelve) (?:mois|months) (?:[a-z',]+ ){0,8}(?:36|trente-six|3|trois|three)(?: derniers?| dernieres?| last)? (?:mois|months|ans|annees|years)|must not have resided|ne (?:doit|doivent) pas avoir reside", 'Règle de mobilité', "Vous ne devez pas avoir trop vécu dans le pays d'accueil récemment. Comptez vos mois.");
