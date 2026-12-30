@@ -92,6 +92,8 @@
       });
       side.append(el('section', 'share', el('h3', '', r.level === 'stop' ? 'Prévenez les autres' : 'À envoyer à un ami'), ta, el('div', 'acts', r.level === 'stop' ? null : wa, c)));
     }
+    const w = el('button', '', 'Signalez-le'); w.type = 'button'; w.onclick = () => report(r);
+    side.append(el('p', 'wrong', "L'outil s'est trompé ? ", w));
     box.replaceChildren(verdict, el('div', 'in result', el('section', '', el('h3', '', 'Le message, phrase par phrase'), m.loose, m.box), side));
     if (opt.focus) title.focus({ preventScroll: true });
   }
@@ -100,5 +102,21 @@
     const f = () => { render(box, r, opt); opt && opt.after && opt.after(r); };
     document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches ? document.startViewTransition(f) : f();
   }
-  root.UI = { render, go, message };
+  // Signalement : la personne relit et copie le rapport, puis l'envoie elle-même
+  function report(r) {
+    const C = root.CONFIG || {}, d = el('dialog'), f = el('form'), ta = el('textarea'), kinds = r ? ["Une arnaque que l'outil a ratée", 'Une vraie offre signalée à tort', 'Un autre problème'] : ['Une arnaque à faire connaître', 'Un problème sur le site'];
+    const build = k => ta.value = `Bourse ou piège, signalement (${C.VERSION || 'bêta'})\n${k}\n` + (r ? `\nRésultat affiché : ${r.title}\nAlertes : ${[...r.flags, ...(r.ai ? r.ai.signs : [])].map(x => x.label).join(' ; ') || 'aucune'}\n\nMessage vérifié :\n${root.AI ? root.AI.mask(r.text).slice(0, 2500) : ''}` : '\nExpliquez ici :\n');
+    const picks = kinds.map((k, i) => { const n = el('input'); n.type = 'radio'; n.name = 'type'; n.checked = !i; n.onchange = () => build(k); return el('label', '', n, k); });
+    ta.setAttribute('aria-label', 'Rapport à envoyer'); build(kinds[0]);
+    const open = el('a', 'btn blue', 'Ouvrir Messenger'); open.href = C.CONTACT || 'https://github.com/Toadoum/bourse-ou-piege/issues'; open.target = '_blank'; open.rel = 'noopener'; open.hidden = true; open.style.display = 'none';
+    const msg = el('small', '', r ? "Les numéros et les noms d'adresses e-mail sont déjà masqués. Effacez aussi les noms de personnes." : "N'écrivez pas de données personnelles."); msg.setAttribute('role', 'status');
+    const copy = btn('blue', 'Copier le rapport', async () => {
+      let ok = true; try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+      msg.textContent = ok ? 'Rapport copié. Ouvrez Messenger, collez-le et envoyez.' : 'Sélectionnez le texte et copiez-le, puis ouvrez Messenger.'; copy.className = 'btn line'; copy.textContent = ok ? 'Copié' : 'Copier'; open.hidden = false; open.style.display = ''; open.focus();
+    });
+    f.append(el('h3', '', 'Signaler'), ...picks, ta, msg, el('div', 'acts', copy, open, btn('line', 'Fermer', () => d.close()))); f.onsubmit = e => e.preventDefault();
+    d.setAttribute('aria-label', 'Signaler une erreur'); d.append(f); d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d) d.close(); };
+    document.body.append(d); d.showModal();
+  }
+  root.UI = { render, go, message, report };
 })(self);

@@ -13,6 +13,8 @@ French interface. It reads offers in French and English. By Sakayo Tech.
 1. **Rules** (`engine.js`) run in the browser. No server, no cost. Every alert quotes the sentence behind it.
 2. **AI** (`ai.js` + `ai/`) is an optional second reading, only when the user asks for it.
 
+3. **Images** (`ocr.js` + `ocr/`) are read in the browser with Tesseract. They are never sent. About 2 MB is downloaded the first time.
+
 The AI can add an alert. It can never remove one. Each point it adds must quote a passage that is really in the text, or it is dropped. Phone numbers and e-mail names are masked before sending.
 
 ## Turn on the AI
@@ -42,6 +44,7 @@ When you change a script, also change `?v=` in `index.html`, so that browsers lo
 ## Limits
 
 - It can miss a scam or raise a false alert. It never says that an offer is safe.
-- It does not read images and does not check whether the offer exists on the official site.
+- It reads screenshots and posters, but not handwriting. A crowded image gives messy text: crop it first.
+- It does not check whether the offer exists on the official site.
 
-© 2026 Sakayo Tech. All rights reserved. Social icons: Bootstrap Icons (MIT). Fonts: Funnel Display and Funnel Sans (SIL OFL, see `fonts/LICENSE.txt`).
+© 2026 Sakayo Tech. All rights reserved. Social icons: Bootstrap Icons (MIT). Image reading: Tesseract.js (Apache-2.0). Fonts: Funnel Display and Funnel Sans (SIL OFL, see `fonts/LICENSE.txt`).

@@ -49,5 +49,9 @@ dt{color:var(--soft)}dd{margin:0;font-weight:600}dd.no{font-weight:400;color:var
 .ia .fine{font-size:14.5px;line-height:1.45;margin-top:14px;color:#dbe5ff}.ia ul{margin:10px 0 0;padding-left:20px}.ia li+li{margin-top:4px}.ia h4{margin:18px 0 0;font:600 17px Sans,sans-serif}
 .share textarea{width:100%;font:400 16px/1.5 Sans,system-ui,sans-serif;color:var(--ink);background:none;border:2px solid var(--line);border-radius:16px;padding:14px;resize:vertical;display:block}
 .share .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.wrong{font-size:16px;color:var(--soft)}.wrong button{font:600 16px Sans,sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;cursor:pointer}
+dialog{border:0;border-radius:28px;padding:0;width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0a1628b8}
+dialog form{padding:clamp(20px,4vw,32px);display:grid;gap:14px}dialog h3{font-size:30px}dialog label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600}dialog input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+dialog textarea{width:100%;min-height:150px;font:400 16px/1.5 Sans,sans-serif;color:var(--ink);background:none;border:2px solid var(--line);border-radius:16px;padding:14px;resize:vertical}dialog .acts{display:flex;flex-wrap:wrap;gap:10px}dialog small{font-size:15px;line-height:1.45;color:var(--soft)}
 @media(max-width:820px){.result{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}

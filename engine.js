@@ -51,12 +51,12 @@
     };
     const has = (s, p) => re(p).test(n.slice(s.a, s.b));
     // « aucun frais », « ne payez jamais », « frais de visa pris en charge »
-    const negated = h => {
+    const negated = (h, both = true) => {
       const s = span(h.i);
       const before = n.slice(Math.max(s.a, h.i - 60), h.i).split(/[,;:]/).pop();
       const after = n.slice(h.e, Math.min(s.b, h.e + 45)).split(/[,;:.]/)[0];
       return /(?<![a-z])(aucune?s?|sans|pas|no|not|never|jamais|without|gratuit|exoner\w*|waive\w*|don't|n'exige|ni)(?![a-z])/.test(before) ||
-        /(pris(e?s?) en charge|couverts?|covered|waived|rembours|not required|non requis|gratuit|sont offerts|included)/.test(after);
+        both && /(pris(e?s?) en charge|couverts?|covered|waived|rembours|not required|non requis|gratuit|sont offerts|included)/.test(after);
     };
 
     const marks = [], facts = [], traps = [], flags = [];
@@ -139,7 +139,7 @@ return /\bby (?:the )?$/.test(n.slice(Math.max(0, x.i - 8), x.i)) || re(DL).test
     if (paidMethods.length) flag('high', 'Paiement difficile à récupérer', "Transfert d'argent, mobile money ou crypto : si c'est une arnaque, l'argent est souvent perdu.", paidMethods[0]);
     else if (methods.length) flag('mid', "Un moyen de transfert d'argent est cité", 'Vérifiez pourquoi. Ne payez pas une personne.', methods[0]);
     if (won.length) flag('mid', 'On vous dit que vous êtes déjà choisi', "Si vous n'avez pas postulé, c'est très probablement une arnaque.", won[0]);
-    const g = all("(?:visa|admission|bourse|emploi|selection|acceptation|resultat)s? (?:est |sont )?(?:100 ?% )?(?:garantie?s?|assuree?s?)|places? (?:deja )?(?:garantie?s?|assuree?s?)|guaranteed (?:visa|admission|scholarship|job|selection|acceptance)|(?:visa|admission|scholarship|job) (?:is )?guaranteed|100 ?% (?:garantie?|guaranteed|de reussite)|(?:garantissons|garantit) (?:votre |le |l'|la )(?:visa|admission|bourse|selection)").filter(h => !negated(h));
+    const g = all("(?:visa|admission|bourse|emploi|selection|acceptation|resultat)s? (?:est |sont )?(?:100 ?% )?(?:garantie?s?|assuree?s?)|places? (?:deja )?(?:garantie?s?|assuree?s?)|guaranteed (?:visa|admission|scholarship|job|selection|acceptance)|(?:visa|admission|scholarship|job) (?:is )?guaranteed|100 ?% (?:garantie?|guaranteed|de reussite)|(?:garantissons|garantit) (?:votre |le |l'|la )(?:visa|admission|bourse|selection)").filter(h => !negated(h, false));
     if (g.length) flag('high', 'Un résultat est garanti', "Personne ne peut garantir une bourse, une admission ou un visa.", g[0]);
     const secret = all("code (?:secret|pin|otp|de (?:verification|confirmation))|mot de passe|password|numero de (?:votre )?carte(?: bancaire| bleue)?|card number|cvv|bank (?:account )?(?:number|details)|account number|numero de compte|rib|iban|code (?:recu|envoye)[^.\\n]{0,12} sms").filter(h => !negated(h) && has(span(h.i), "envoy\\w+|send|communiqu\\w+|donnez|donner|fourni\\w+|provide|transmet\\w+|partag\\w+|share|reply|repond\\w+|indiqu\\w+"));
     if (secret.length) flag('high', 'On vous demande un code ou une donnée bancaire', "Ne donnez jamais un code reçu par SMS, un mot de passe ou un numéro de carte.", secret[0]);
