@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bourse ou piège</title>
+<meta name="description" content="Collez une offre de bourse, de thèse, de stage ou d'emploi : date limite, financement, conditions cachées et signes d'arnaque.">
+<meta property="og:title" content="Bourse ou piège ?">
+<meta property="og:description" content="Vérifiez une offre de bourse, de thèse, de stage ou d'emploi avant de postuler.">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:#0a1628;color:#fff;padding-block:clamp(26px,5vw,52px) 30px}
+.top h1{font-size:clamp(34px,7vw,52px)}.top .lead{margin:10px 0 20px;max-width:56ch;color:#cbd8ec}
+.top label{display:block;font-weight:700;margin-bottom:8px}.top textarea{border-color:#3b82f6;min-height:190px}
+.top .row{margin-top:14px}.top small{display:block;margin-top:14px;font-size:14px;color:#cbd8ec}
+footer{border-top:1px solid var(--line);padding-block:26px 40px;font-size:15px;color:var(--soft)}footer p{max-width:70ch}footer p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>Bourse ou piège ?</h1>
+<p class="lead">Collez une offre de bourse, de thèse, de stage ou d'emploi. Vous verrez l'essentiel, les conditions cachées et les signes d'arnaque.</p>
+<label for="offre">Texte de l'offre</label>
+<textarea id="offre" rows="8" spellcheck="false" placeholder="Collez ici le message WhatsApp, l'e-mail ou l'annonce complète"></textarea>
+<div class="row"><button class="main" id="go" type="button">Vérifier</button><button class="ghost" id="clear" type="button">Effacer</button><button class="ghost" id="ex1" type="button">Exemple : arnaque</button><button class="ghost" id="ex2" type="button">Exemple : thèse</button></div>
+<small id="info">Exemple inventé. Votre texte reste dans votre navigateur : rien n'est envoyé.</small>
+</div></header>
+<main id="res" aria-live="polite"></main>
+<footer><div class="wrap"><p>Cet outil repère des mots et des formules connus, en français et en anglais. Il peut se tromper ou manquer une arnaque. Il ne dit jamais qu'une offre est sûre.</p><p>Avant de payer ou d'envoyer un document, retrouvez l'offre sur le site officiel de l'organisme.</p></div></footer>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const EX = {
+ex1: `Félicitations ! Vous avez été sélectionné pour une bourse complète au Canada, niveau licence et master.
+Votre visa est garanti. Pour valider votre dossier, payez 150 € de frais de traitement par Western Union sous 48 heures.
+Envoyez aussi une copie de votre passeport.
+Contact : programme.bourses.canada@gmail.com ou sur WhatsApp.`,
+ex2: `Thèse en intelligence artificielle, Royaume-Uni
+Bourse de 1 750 £ par mois pendant trois ans. Funding covers Home fees only.
+Le candidat doit avoir un master en informatique et un score IELTS de 6.5.
+Dossier : CV, lettre de motivation, relevés de notes et deux lettres de recommandation.
+Date limite : 15 mars 2027. Aucun frais de dossier n'est demandé.`};
+const check = () => UI.render($('res'), Checker.analyze($('offre').value));
+const show = k => { $('offre').value = EX[k]; $('info').textContent = "Exemple inventé. Votre texte reste dans votre navigateur : rien n'est envoyé."; check(); };
+$('go').onclick = () => { check(); $('res').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+$('clear').onclick = () => { $('offre').value = ''; $('res').replaceChildren(); $('offre').focus(); };
+$('ex1').onclick = () => show('ex1'); $('ex2').onclick = () => show('ex2');
+$('offre').oninput = () => { $('info').textContent = "Votre texte reste dans votre navigateur : rien n'est envoyé."; };
+$('offre').addEventListener('paste', () => setTimeout(check));
+show('ex1');
+}
+</script>
+</body>
+</html>
