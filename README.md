@@ -1,4 +1,6 @@
-# Bourse ou piège
+# Bourse ou piège (beta)
+
+> Beta version: still being tested. Please report errors in the Issues tab.
 
 Paste a scholarship, PhD, internship or job offer. The page shows the deadline, the funding, the hidden conditions, the scam signs, and a message ready to share.
 

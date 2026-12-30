@@ -35,3 +35,16 @@ mark{color:inherit;border-radius:3px;padding:1px 0}mark.fact{background:var(--fa
 .ia p{max-width:62ch}.ia .soft{color:var(--soft);font-size:14px;margin-top:10px}.ia button{margin-top:14px}
 .ia ul{margin:8px 0 0;padding-left:20px}.ia .item:first-of-type{margin-top:12px}.ia h4{margin:16px 0 0;font-size:16px}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* Mouvement : court, une seule fois, et coupé si la personne le demande */
+@keyframes monte{from{opacity:0;transform:translateY(18px)}}
+@keyframes entre{from{opacity:0;transform:translateX(-28px)}}
+@keyframes peint{from{background-size:0 100%}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@keyframes ouvre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.verdict{animation:ouvre .5s cubic-bezier(.3,.8,.3,1)}.verdict h2{animation:entre .5s .2s backwards}.verdict p{animation:entre .5s .32s backwards}
+.item,div.fact{animation:monte .45s backwards;animation-delay:calc(.25s + var(--i,0)*70ms)}
+.src mark{background:linear-gradient(var(--c),var(--c)) no-repeat 0/100% 100%;animation:peint .55s backwards;animation-delay:calc(.5s + var(--i,0)*180ms)}
+.src mark.fact{--c:var(--fact)}.src mark.trap{--c:var(--trap)}.src mark.flag{--c:var(--flag)}
+.ia button:disabled{background:linear-gradient(90deg,#1f63e0 30%,#6ea0ff 50%,#1f63e0 70%) 0/300% 100%;opacity:1;animation:lit 1.3s linear infinite}
+@keyframes lit{from{background-position:100%}to{background-position:0}}

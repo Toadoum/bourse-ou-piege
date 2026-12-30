@@ -51,6 +51,8 @@
       };
       right.append(sec(r.level === 'stop' ? 'Prévenir les autres' : 'Message à partager', ta, btn));
     }
+    for (const q of ['.item', 'div.fact']) left.querySelectorAll(q).forEach((e, i) => e.style.setProperty('--i', Math.min(i, 8)));
+    src.querySelectorAll('mark').forEach((e, i) => e.style.setProperty('--i', Math.min(i, 8)));
     box.append(el('div', 'wrap cols', left, right));
   }
   root.UI = { render };
