@@ -1,7 +1,9 @@
 {
-  "name": "bourse-ou-piege-ia",
-  "main": "src/index.js",
+  "name": "bourse-ou-piege",
+  "main": "ai/src/index.js",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "ai": { "binding": "AI" },
   // Le texte des utilisateurs n'est pas journalisé
   "observability": { "enabled": false },

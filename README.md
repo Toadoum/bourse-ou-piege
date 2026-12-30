@@ -19,20 +19,11 @@ The AI can add an alert. It can never remove one. Each point it adds must quote 
 
 The service runs on Cloudflare Workers AI. It needs a Cloudflare account, but no API key. On the free Workers plan it stops at the daily free limit instead of charging.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Toadoum/bourse-ou-piege/tree/main/ai)
-
-Or from a terminal:
-
-```sh
-cd ai
-npm install
-npx wrangler login
-npx wrangler deploy
-```
+The Cloudflare project is linked to this repository: each push to `main` runs `npx wrangler deploy` with the `wrangler.jsonc` at the root. To check that the service is up, open `/etat` on its address.
 
 Then put the address of the service in `config.js` (`AI_URL`) and push. While `AI_URL` is empty, the AI button is hidden.
 
-Limits (6 readings per minute per connection, 40 in total) and the model are in `ai/wrangler.jsonc`.
+Limits (6 readings per minute per connection, 40 in total) and the model are in `wrangler.jsonc`.
 
 ## Tests
 

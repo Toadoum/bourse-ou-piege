@@ -56,7 +56,10 @@ export default {
     if (ok) Object.assign(h, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' });
     const send = (status, body) => new Response(status === 204 ? null : JSON.stringify(body), { status, headers: h });
 
-    if (req.method === 'GET') return send(200, { service: 'Bourse ou piège, IA', etat: 'ok' });
+    if (req.method === 'GET') {
+      if (new URL(req.url).pathname === '/etat') return send(200, { service: 'Bourse ou piège, IA', etat: env.AI ? 'ok' : 'sans IA' });
+      return Response.redirect('https://toadoum.github.io/bourse-ou-piege/', 302);
+    }
     if (!ok) return send(403, { erreur: 'origine' });
     if (req.method === 'OPTIONS') return send(204);
     if (req.method !== 'POST') return send(405, { erreur: 'methode' });
