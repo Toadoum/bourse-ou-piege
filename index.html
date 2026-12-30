@@ -18,13 +18,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0.6.7">
+<link rel="stylesheet" href="style.css?v=0.6.8">
 <style>
 header{background:var(--blue);color:#fff}html[data-level=stop] header{background:var(--red)}html[data-level=care] header{background:var(--marker);color:var(--ink0)}html[data-level=care] .beta{background:var(--ink0);color:#fff}html[data-level=none] header,html[data-level=short] header{background:var(--mist);color:var(--ink)}html:is([data-level=none],[data-level=short]) header .brand svg path{fill:#2456f5}html:is([data-level=none],[data-level=short]) header .brand svg rect:first-of-type{fill:#fff}
 header .in{display:flex;align-items:center;gap:10px 22px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 20px/1 Display,Sans,sans-serif;letter-spacing:-.02em;text-decoration:none}.brand svg{width:34px;height:34px}
 .beta{font:600 14px/1 Sans,sans-serif;letter-spacing:0;background:var(--marker);color:var(--ink0);border-radius:99px;padding:5px 9px}
-header nav a{font-weight:600;text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline}
+header nav{display:flex;gap:26px}header nav a{font-weight:600;text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline}
 .ask{background:var(--blue);color:#fff;padding-block:clamp(22px,4vw,56px) clamp(32px,5vw,72px);view-transition-name:zone}.done .verdict{view-transition-name:zone}
 .ask h1{font-size:clamp(52px,12.5vw,148px);line-height:.88;letter-spacing:-.045em}
 .ask .say{font-size:clamp(18px,2vw,23px);line-height:1.4;max-width:30em;margin:clamp(20px,3vw,40px) 0 26px}
@@ -38,6 +38,9 @@ header nav a{font-weight:600;text-decoration:none;padding:12px 0}header nav a:ho
 .tips.off ul,.track:hover ul{animation-play-state:paused}#pause{flex:none;width:52px;height:52px;margin:0 8px;border:0;border-radius:50%;background:#22355a;color:#fff;cursor:pointer;display:grid;place-items:center}#pause:focus-visible{outline:3px solid var(--marker)}
 @keyframes defile{to{transform:translateX(-100%)}}
 .sample{padding-block:clamp(40px,6vw,84px)}.sample .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 64px;align-items:start}.sample h2,.known h2,.paid h2{font-size:clamp(34px,5vw,60px)}.sample .in>div:first-child p{margin-top:16px;font-size:18px;color:var(--soft);max-width:26em}
+.ext{background:var(--blue);color:#fff;padding-block:clamp(40px,6vw,84px)}.ext .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:start}.ext h2{font-size:clamp(34px,5vw,60px)}.ext div>p{margin-top:16px;font-size:18px;max-width:28em}.ext .get{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:26px}.ext .get a:last-child{font-weight:600;padding:10px 0}
+.ext ol{margin:0;padding:0;list-style:none;counter-reset:e}.ext li{counter-increment:e;font-size:18px;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 0;border-top:2px solid #ffffff55}.ext li:last-child{border-bottom:2px solid #ffffff55}.ext li::before{content:counter(e);font:700 40px/.9 Display,Sans,sans-serif;color:var(--marker)}.ext li b{font-weight:600}.ext .note1{grid-column:1/-1;font-size:16px;color:#dbe5ff;max-width:52em;margin:0}
+.done .ext{display:none}
 .done .ask,.done .sample{display:none}
 .known{padding-block:clamp(40px,6vw,84px);background:var(--mist)}.known h2{margin-bottom:26px}
 details{border-top:2px solid var(--ink)}details:last-of-type{border-bottom:2px solid var(--ink)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;font:600 clamp(20px,2.6vw,30px)/1.15 Display,Sans,sans-serif;letter-spacing:-.02em;padding:18px 0}summary::-webkit-details-marker{display:none}
@@ -48,12 +51,12 @@ details p{padding:0 40px 22px 0;max-width:44em;font-size:18px}
 footer{background:var(--ink0);color:#fff;padding-block:clamp(36px,5vw,64px) 26px}footer b{display:block;font:700 clamp(52px,13vw,168px)/.85 Display,Sans,sans-serif;letter-spacing:-.05em;white-space:nowrap}
 footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 26px;margin:28px 0 22px;padding:0}footer li a{display:inline-flex;gap:9px;align-items:center;min-height:46px;text-decoration:none;font-weight:600}footer li a:hover{text-decoration:underline}
 footer p{font-size:15px;color:#b9c8e8;max-width:60em}footer p+p{margin-top:6px;display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}footer p a,#signaler{font:400 15px Sans,sans-serif;color:#fff;background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media(max-width:820px){.sample .in{grid-template-columns:minmax(0,1fr)}.big{display:none}.beta::first-letter{text-transform:uppercase}.box .btn{flex:1}.box .btn.blue{flex:1 0 100%}}
+@media(max-width:820px){.ext .in,.sample .in{grid-template-columns:minmax(0,1fr)}.big{display:none}.beta::first-letter{text-transform:uppercase}.box .btn{flex:1}.box .btn.blue{flex:1 0 100%}}
 @media (prefers-reduced-motion:reduce){.track{overflow-x:auto}.track ul+ul,#pause{display:none}}
 </style>
 </head>
 <body>
-<header><div class="in"><a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 8h38a18 18 0 0 1 18 18v12a18 18 0 0 1-18 18H22A18 18 0 0 1 4 38z" fill="#fff"/><rect x="15" y="19" width="26" height="7" rx="3.5" fill="#2456f5"/><rect x="12" y="32" width="39" height="13" rx="3" fill="#ffe14d"/><rect x="16" y="35" width="24" height="7" rx="3.5" fill="#0a1628"/></svg>Sakayo Tech</a><nav><a href="#arnaques">Arnaques<span class="big"> connues</span></a></nav><span class="beta"><span class="big">Version </span>bêta</span></div></header>
+<header><div class="in"><a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 8h38a18 18 0 0 1 18 18v12a18 18 0 0 1-18 18H22A18 18 0 0 1 4 38z" fill="#fff"/><rect x="15" y="19" width="26" height="7" rx="3.5" fill="#2456f5"/><rect x="12" y="32" width="39" height="13" rx="3" fill="#ffe14d"/><rect x="16" y="35" width="24" height="7" rx="3.5" fill="#0a1628"/></svg>Sakayo Tech</a><nav><a class="big" href="#extension">Extension</a><a href="#arnaques">Arnaques<span class="big"> connues</span></a></nav><span class="beta"><span class="big">Version </span>bêta</span></div></header>
 <main>
 <section class="ask"><div class="in">
 <h1>Bourse ou piège ?</h1>
@@ -66,6 +69,9 @@ footer p{font-size:15px;color:#b9c8e8;max-width:60em}footer p+p{margin-top:6px;d
 <div id="res"></div>
 <div class="tips" id="defile"><div class="track"><ul><li>Une vraie bourse ne se paie pas</li><li>Personne ne peut garantir un visa</li><li>Ne donnez jamais un code reçu par SMS</li><li>Cherchez toujours l'offre sur le site officiel</li><li>Pas de candidature ? Alors pas de sélection</li><li>Un vrai employeur ne demande pas de caution</li><li>Vérifiez la date limite et votre éligibilité</li></ul><ul aria-hidden="true"><li>Une vraie bourse ne se paie pas</li><li>Personne ne peut garantir un visa</li><li>Ne donnez jamais un code reçu par SMS</li><li>Cherchez toujours l'offre sur le site officiel</li><li>Pas de candidature ? Alors pas de sélection</li><li>Un vrai employeur ne demande pas de caution</li><li>Vérifiez la date limite et votre éligibilité</li></ul></div><button id="pause" type="button" aria-label="Arrêter le défilement"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button></div>
 <section class="sample"><div class="in"><div><h2>Il lit entre les lignes</h2><p>Chaque alerte est accrochée à la phrase qui l'a déclenchée. Vous voyez pourquoi, et vous décidez.</p><p>Ce message est un exemple inventé.</p></div><div id="demo"></div></div></section>
+<section class="ext" id="extension"><div class="in"><div><h2>Sur ordinateur, dans Chrome</h2><p>L'extension vérifie une offre sans quitter la page : sélectionnez le texte, faites un clic droit, puis « Vérifier cette offre ».</p><p>Elle arrive bientôt dans le Chrome Web Store. En attendant, vous pouvez l'ajouter à la main.</p><p class="get"><a class="btn white" href="https://github.com/Toadoum/bourse-ou-piege-chrome-extension/raw/main/dist/bourse-ou-piege-extension.zip">Télécharger l'extension</a><a href="https://github.com/Toadoum/bourse-ou-piege-chrome-extension" target="_blank" rel="noopener">Voir le code</a></p></div>
+<ol><li><span><b>Décompressez le fichier zip</b> (« Extraire tout » sur Windows). Vous obtenez un dossier.</span></li><li><span><b>Allez sur chrome://extensions</b> et activez le « Mode développeur », en haut à droite.</span></li><li><span><b>Cliquez sur « Charger l'extension non empaquetée »</b> et choisissez le dossier.</span></li><li><span><b>Gardez ce dossier.</b> Si vous le supprimez, l'extension disparaît.</span></li></ol>
+<p class="note1">Le mode développeur permet d'ajouter une extension hors du Store. Faites-le seulement pour une source sûre, et prenez la nôtre uniquement sur cette page. L'extension ne marche pas sur téléphone : utilisez ce site.</p></div></section>
 <section class="known" id="arnaques"><div class="in"><h2>Déjà vues, déjà signalées</h2>
 <details open name="cas"><summary>Le faux avocat qui attribue des bourses</summary><p>Un « avocat international » écrit que vous êtes déjà retenu pour une bourse française, et joint des pièces d'identité pour rassurer. Il réclame ensuite 150 euros de « frais de quittance » par MoneyGram, de toute urgence. Message reçu par e-mail en 2017.</p></details>
 <details name="cas"><summary>Bourses canadiennes contre « frais de dossier »</summary><p>De fausses organisations annoncent une bourse, puis demandent 165 ou 295 dollars par virement ou Western Union. <a href="https://www.gabonreview.com/internet-les-arnaques-aux-bourses-detudes-ou-de-travail-au-canada/" target="_blank" rel="noopener">Lire l'enquête de Gabon Review</a></p></details>
@@ -89,7 +95,7 @@ footer p{font-size:15px;color:#b9c8e8;max-width:60em}footer p+p{margin-top:6px;d
 </ul>
 <p>© <span id="an">2026</span> Sakayo Tech. Tous droits réservés. Outil d'information gratuit, sans lien avec les organismes cités.</p>
 <p>Version bêta, encore en test. <button id="signaler" type="button">Signaler une erreur</button> <a href="confidentialite.html">Confidentialité et mentions légales</a></p></div></footer>
-<script src="config.js?v=0.6.7"></script><script src="engine.js?v=0.6.7"></script><script src="ai.js?v=0.6.7"></script><script src="ui.js?v=0.6.7"></script><script src="ocr.js?v=0.6.7"></script>
+<script src="config.js?v=0.6.8"></script><script src="engine.js?v=0.6.8"></script><script src="ai.js?v=0.6.8"></script><script src="ui.js?v=0.6.8"></script><script src="ocr.js?v=0.6.8"></script>
 <script>
 {
 const $ = i => document.getElementById(i), page = document.documentElement;
