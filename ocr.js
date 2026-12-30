@@ -67,7 +67,9 @@
         const h = Math.max(prev.y1 - prev.y0, l.y1 - l.y0), col = ls.slice(Math.max(0, i - 5), i + 5).filter(k => Math.abs(k.x0 - prev.x0) < h), right = Math.max(...col.map(k => k.x1));
         same = Math.abs(l.x0 - prev.x0) < h * .8 && l.y0 - prev.y1 < h * .8 && Math.min(prev.y1 - prev.y0, l.y1 - l.y0) > h * .6 && prev.x1 > right - (right - prev.x0) * .28 && !/[.!?:;]$/.test(prev.t);
       }
-      s += (prev ? same ? ' ' : '\n' : '') + l.t; prev = l;
+      // Une adresse coupée en fin de ligne se recolle sans espace
+      const cut = prev && /(?:https?:\/\/|www\.)\S*[\/\-_.]$/.test(prev.t) && /^[\w\-\/.?=&%]+$/.test(l.t.split(' ')[0]) && Math.abs(l.x0 - prev.x0) < (l.y1 - l.y0);
+      s += (prev ? cut ? '' : same ? ' ' : '\n' : '') + l.t; prev = l;
     });
     return s;
   }

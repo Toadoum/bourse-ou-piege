@@ -82,4 +82,9 @@ const hard = [
   "Travail à domicile pour étudiants, 25 000 F par jour. Achetez le kit de démarrage et commencez aujourd'hui.",
   "Concours de la fonction publique : nous avons des places réservées. Contactez Monsieur Ali en toute discrétion, paiement après la première moitié."
 ];
+// Offres réelles reçues dans un groupe, vérifiées le 30 décembre 2026
+good.push(
+  ['Halluminate', '1er janvier 2027', "Halluminate Research Fellowship. Weekly mentorship from our research team.\nApply\nWhat you can work on\nApplications close on January 1, 2027. We review applications on a rolling basis, so we encourage you to apply early.\nhttps://www.halluminate.ai/research/fellowship"],
+  ['One Million Prompters', '', "Free Online AI Course\nOne Million Prompters 2026\nFree AI Course in Dubai\nFree course with certificate\nAPPLY NOW\nwww.fullyscholarships.com\nLearn prompt engineering free with Dubai's One Million Prompters course. 4 one-hour modules, open worldwide, Prompt Literacy Certificate."]
+);
 module.exports = { good, fake, hard };

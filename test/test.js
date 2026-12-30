@@ -19,6 +19,7 @@ T('pyramide', () => assert.equal(run("Gagnez de l'argent : invitez 5 amis et rec
 T('visa garanti', () => assert.equal(run("Travaillez au Canada, visa garanti, contactez-nous sur WhatsApp").level, 'stop'));
 T('whatsapp après un e-mail', () => assert(run("Bourse de master en France. Contact : a.b@univ.fr ou sur WhatsApp.").flags.some(f => f.label.includes('WhatsApp'))));
 T('visa garanti et logement gratuit', () => assert(run('Bourse au Canada. Visa garanti et logement gratuit.').flags.some(f => f.label === 'Un résultat est garanti')));
+T('site de relais, sans alerte', () => { const r = run('Free AI Course in Dubai, with certificate. Register on www.fullyscholarships.com'); assert.equal(r.level, 'none'); assert.equal(F(r, 'country').value, 'Émirats arabes unis'); assert(/Gratuit/.test(F(r, 'funding').value)); assert(r.traps.some(x => /relaie/.test(x.label))); });
 T('trop court', () => assert.equal(run("bonjour").level, 'short'));
 T('vide et grand texte', () => { run(''); const t = Date.now(); run('Bourse de master en France, 500 € par mois. Date limite 3 mars 2027.\n'.repeat(800)); assert(Date.now() - t < 1500, 'lent ' + (Date.now() - t)); });
 T('texte reconstitué', () => { const r = run("İstanbul œuvre 𝒳 bourse master.\nDate limite : 3 mars 2027 en Turquie"); assert.equal(r.marks.map(m => r.text.slice(m.a, m.b)).join(''), r.text); assert.equal(F(r, 'deadline').value, '3 mars 2027'); });

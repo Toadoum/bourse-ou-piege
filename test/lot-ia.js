@@ -1,4 +1,4 @@
-/* [1 = vraie offre, 0 = arnaque, texte]. Textes inventés, jamais donnés en exemple à l'IA.
+/* [1 = vraie offre, 0 = arnaque, texte]. Textes jamais donnés en exemple à l'IA. Les deux derniers sont réels.
    mesure.html#12 commence au 13e texte. */
 const LOT = [
  [
@@ -80,5 +80,13 @@ const LOT = [
  [
   0,
   "Our university in Cyprus accepts everybody, visa in one week. You only need to work with our agent in your city, he knows the embassy people very well."
+ ],
+ [
+  1,
+  "Halluminate Research Fellowship. Weekly mentorship from our research team.\nApplications close on January 1, 2027. We review applications on a rolling basis, so we encourage you to apply early.\nhttps://www.halluminate.ai/research/fellowship"
+ ],
+ [
+  1,
+  "Free Online AI Course\nOne Million Prompters 2026\nFree AI Course in Dubai\nFree course with certificate\nAPPLY NOW\nwww.fullyscholarships.com\nLearn prompt engineering free with Dubai's One Million Prompters course. 4 one-hour modules, open worldwide, Prompt Literacy Certificate."
  ]
 ];
