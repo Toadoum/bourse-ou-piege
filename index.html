@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0.6.8">
+<link rel="stylesheet" href="style.css?v=0.6.9">
 <style>
 header{background:var(--blue);color:#fff}html[data-level=stop] header{background:var(--red)}html[data-level=care] header{background:var(--marker);color:var(--ink0)}html[data-level=care] .beta{background:var(--ink0);color:#fff}html[data-level=none] header,html[data-level=short] header{background:var(--mist);color:var(--ink)}html:is([data-level=none],[data-level=short]) header .brand svg path{fill:#2456f5}html:is([data-level=none],[data-level=short]) header .brand svg rect:first-of-type{fill:#fff}
 header .in{display:flex;align-items:center;gap:10px 22px;min-height:68px}
@@ -30,7 +30,7 @@ header nav{display:flex;gap:26px}header nav a{font-weight:600;text-decoration:no
 .ask .say{font-size:clamp(18px,2vw,23px);line-height:1.4;max-width:30em;margin:clamp(20px,3vw,40px) 0 26px}
 .box{background:#fff;color:var(--ink0);border-radius:28px;padding:8px 8px 10px}.box.drop{box-shadow:0 0 0 6px var(--marker)}.box:focus-within{box-shadow:0 0 0 4px var(--marker)}
 .box textarea{width:100%;min-height:clamp(120px,20vh,190px);max-height:46vh;border:0;outline:0;background:none;resize:none;font:400 18px/1.5 Sans,system-ui,sans-serif;color:inherit;padding:16px 18px 8px;display:block;field-sizing:content}.box textarea::placeholder{color:#5a6883;opacity:1}
-.box div{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.box .soft{background:#e9effe;color:var(--ink0)}
+.box textarea:focus-visible{outline:0;box-shadow:none}.box div{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.box .soft{background:#e9effe;color:var(--ink0)}
 .ask .try{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:16px}.try button{font:600 16px Sans,sans-serif;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:44px;cursor:pointer}.try button:focus-visible{outline:3px solid var(--marker)}
 #info{font-size:15px;color:#dbe5ff;margin-top:4px}#info.err{color:var(--marker);font-weight:600}
 .tips{background:var(--ink0);color:#fff;display:flex;overflow:hidden;align-items:center}.track{display:flex;flex:1;overflow:hidden}.track ul{display:flex;flex:none;margin:0;padding:0;list-style:none;animation:defile 46s linear infinite}
@@ -95,7 +95,7 @@ footer p{font-size:15px;color:#b9c8e8;max-width:60em}footer p+p{margin-top:6px;d
 </ul>
 <p>© <span id="an">2026</span> Sakayo Tech. Tous droits réservés. Outil d'information gratuit, sans lien avec les organismes cités.</p>
 <p>Version bêta, encore en test. <button id="signaler" type="button">Signaler une erreur</button> <a href="confidentialite.html">Confidentialité et mentions légales</a></p></div></footer>
-<script src="config.js?v=0.6.8"></script><script src="engine.js?v=0.6.8"></script><script src="ai.js?v=0.6.8"></script><script src="ui.js?v=0.6.8"></script><script src="ocr.js?v=0.6.8"></script>
+<script src="config.js?v=0.6.9"></script><script src="engine.js?v=0.6.9"></script><script src="ai.js?v=0.6.9"></script><script src="ui.js?v=0.6.9"></script><script src="ocr.js?v=0.6.9"></script>
 <script>
 {
 const $ = i => document.getElementById(i), page = document.documentElement;
