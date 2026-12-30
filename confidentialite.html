@@ -6,7 +6,7 @@
 <meta name="description" content="Ce que l'outil Bourse ou piège fait de vos données, et qui le publie.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2456f5">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=0.6.9">
+<link rel="stylesheet" href="style.css?v=0.7.0">
 <style>
 header{background:var(--blue);color:#fff}header .in{display:flex;align-items:center;min-height:68px}header a{display:flex;align-items:center;gap:10px;font:700 20px/1 Display,Sans,sans-serif;text-decoration:none}header svg{width:34px;height:34px}
 .t{background:var(--blue);color:#fff;padding-block:clamp(20px,4vw,48px) clamp(32px,5vw,64px)}.t h1{font-size:clamp(40px,8vw,84px)}.t p{font-size:clamp(18px,2vw,23px);line-height:1.4;max-width:32em;margin-top:18px}
@@ -15,12 +15,13 @@ table{border-collapse:collapse;width:100%;max-width:900px;margin-top:14px}td,th{
 @media(max-width:600px){td,th{display:block;width:auto;padding-right:0}td{border:0;padding-top:0}th{padding-bottom:4px}}
 </style></head><body>
 <header><div class="in"><a href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 8h38a18 18 0 0 1 18 18v12a18 18 0 0 1-18 18H22A18 18 0 0 1 4 38z" fill="#fff"/><rect x="15" y="19" width="26" height="7" rx="3.5" fill="#2456f5"/><rect x="12" y="32" width="39" height="13" rx="3" fill="#ffe14d"/><rect x="16" y="35" width="24" height="7" rx="3.5" fill="#0a1628"/></svg>Bourse ou piège</a></div></header>
-<div class="t"><div class="in"><h1>Ce qui reste chez vous, ce qui part</h1><p>Le texte et les images sont lus sur votre appareil. Une seule chose peut partir : le texte, si vous demandez l'avis de l'IA.</p></div></div>
+<div class="t"><div class="in"><h1>Ce qui reste chez vous, ce qui part</h1><p>Le texte et les images sont lus sur votre appareil. Deux choses peuvent partir, à votre demande : un lien à ouvrir, ou le texte pour l'avis de l'IA.</p></div></div>
 <main><div class="in">
 <h2>Ce qui se passe quand vous utilisez l'outil</h2>
 <table>
 <tr><th>Vérifier un texte</th><td>Tout se fait dans votre navigateur. Rien n'est envoyé.</td></tr>
 <tr><th>Lire une image</th><td>L'image est lue sur votre appareil. Elle n'est pas envoyée. Les fichiers nécessaires à la lecture sont téléchargés la première fois, et votre navigateur peut les garder.</td></tr>
+<tr><th>Lire un lien</th><td>Si vous collez seulement un lien, ou si vous choisissez « Lire la page du lien », son adresse part vers notre service hébergé par Cloudflare. Il ouvre la page à votre place et vous la renvoie. Le site visité ne voit donc pas votre appareil. Notre service ne garde ni l'adresse, ni la page. Ne collez pas un lien personnel, par exemple un lien de connexion.</td></tr>
 <tr><th>Demander à l'IA</th><td>Le texte part vers un service hébergé par Cloudflare. Avant l'envoi, les numéros de téléphone et les noms d'adresses e-mail sont masqués. Si vous utilisez l'extension sur une page, l'adresse du site est aussi envoyée. Notre service n'enregistre pas le texte.</td></tr>
 <tr><th>Signaler une erreur</th><td>Vous copiez le rapport et vous l'envoyez vous-même dans Messenger. Rien ne part tout seul. Messenger applique les règles de Meta.</td></tr>
 <tr><th>Partager sur WhatsApp</th><td>Le message s'ouvre dans WhatsApp, et vous choisissez à qui l'envoyer.</td></tr>

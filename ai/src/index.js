@@ -72,12 +72,43 @@ export function parse(out) {
   return clean(v);
 }
 
+// Ouvre une page publique pour l'élève. Le service rend les octets de la page en texte brut, sans les garder.
+const PAGE_MAX = 1500000, AGENT = 'Mozilla/5.0 (compatible; BourseOuPiege/1.0; +https://toadoum.github.io/bourse-ou-piege/)';
+export function safeUrl(v, self = '') {
+  let u; try { u = new URL(String(v).slice(0, 2000)); } catch { return null; }
+  const h = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || (u.port && !/^(80|443)$/.test(u.port))) return null;
+  // Pas d'adresse IP, pas de nom interne, pas d'appel du service par lui-même
+  if (!/^([a-z0-9_-]+\.)+[a-z][a-z0-9-]*[a-z0-9]$/.test(h) || h === self || /(^|\.)(localhost|local|internal|intranet|lan|home|corp|onion|arpa|test|invalid)$/.test(h)) return null;
+  u.hash = ''; return u;
+}
+async function openPage(first, self, get) {
+  let u = safeUrl(first, self); if (!u) return { erreur: 'adresse' };
+  const signal = AbortSignal.timeout(12000);
+  for (let k = 0; k < 6; k++) {
+    let r; try { r = await get(u.href, { redirect: 'manual', signal, headers: { 'User-Agent': AGENT, Accept: 'text/html,application/xhtml+xml,text/plain;q=0.9', 'Accept-Language': 'fr,en;q=0.8' } }); } catch { return { erreur: 'injoignable' }; }
+    const drop = () => r.body?.cancel().catch(() => { });
+    if (r.status >= 300 && r.status < 400 && r.headers.get('Location')) {
+      drop(); let n; try { n = new URL(r.headers.get('Location'), u); } catch { return { erreur: 'adresse' }; }
+      if (!(u = safeUrl(n.href, self))) return { erreur: 'adresse' }; continue;
+    }
+    if (!r.ok) { drop(); return { erreur: [401, 403, 406, 429, 451, 503].includes(r.status) ? 'bloque' : [404, 410].includes(r.status) ? 'absente' : 'injoignable' }; }
+    const type = (r.headers.get('Content-Type') || 'text/html').toLowerCase();
+    if (type.includes('application/pdf')) { drop(); return { erreur: 'pdf' }; }
+    if (!/text\/(html|plain)|xhtml/.test(type)) { drop(); return { erreur: 'format' }; }
+    const parts = []; let n = 0;
+    try { const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; if (n >= PAGE_MAX) { rd.cancel().catch(() => { }); break; } } } catch { return { erreur: 'injoignable' }; }
+    return { url: u.href, charset: (/charset=["']?([\w-]+)/.exec(type) || [])[1] || '', body: new Blob(parts).slice(0, PAGE_MAX) };
+  }
+  return { erreur: 'injoignable' };
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
     const ok = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).includes(origin) || /^chrome-extension:\/\/[a-p]{32}$/.test(origin);
     const h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', Vary: 'Origin' };
-    if (ok) Object.assign(h, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' });
+    if (ok) Object.assign(h, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Expose-Headers': 'X-Page-Url, X-Page-Charset', 'Access-Control-Max-Age': '86400' });
     const send = (status, body) => new Response(status === 204 ? null : JSON.stringify(body), { status, headers: h });
 
     if (req.method === 'GET') {
@@ -89,10 +120,16 @@ export default {
     if (req.method !== 'POST') return send(405, { erreur: 'methode' });
     if (+(req.headers.get('Content-Length') || 0) > 60000) return send(413, { erreur: 'taille' });
 
-    const ip = req.headers.get('CF-Connecting-IP') || 'inconnu';
-    for (const [b, key] of [[env.PER_USER, ip], [env.GLOBAL, 'tous']]) if (b && !(await b.limit({ key })).success) return send(429, { erreur: 'limite' });
+    const ip = req.headers.get('CF-Connecting-IP') || 'inconnu', here = new URL(req.url), lien = here.pathname === '/lien';
+    for (const [b, key] of lien ? [[env.LINK_USER, ip], [env.LINK_ALL, 'tous']] : [[env.PER_USER, ip], [env.GLOBAL, 'tous']]) if (b && !(await b.limit({ key })).success) return send(429, { erreur: 'limite' });
 
     let body; try { body = await req.json(); } catch { return send(400, { erreur: 'json' }); }
+    if (lien) {
+      const p = await openPage(body?.url, here.hostname, env.FETCH || fetch);
+      if (p.erreur) return send(p.erreur === 'adresse' ? 400 : 422, p);
+      // Texte brut : le service ne peut pas servir à afficher la page d'un autre
+      return new Response(p.body, { headers: { ...h, 'Content-Type': 'text/plain; charset=x-user-defined', 'Content-Security-Policy': "default-src 'none'; sandbox", 'X-Page-Url': p.url, 'X-Page-Charset': p.charset } });
+    }
     const text = typeof body?.text === 'string' ? body.text.slice(0, MAX).replace(/<\/?\s*offre\s*>/gi, ' ') : '';
     if (text.trim().length < 60) return send(400, { erreur: 'court' });
     const site = /^[a-z0-9.-]{3,120}$/i.test(body.site || '') ? body.site : '';

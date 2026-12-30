@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0.6.9">
+<link rel="stylesheet" href="style.css?v=0.7.0">
 <style>
 header{background:var(--blue);color:#fff}html[data-level=stop] header{background:var(--red)}html[data-level=care] header{background:var(--marker);color:var(--ink0)}html[data-level=care] .beta{background:var(--ink0);color:#fff}html[data-level=none] header,html[data-level=short] header{background:var(--mist);color:var(--ink)}html:is([data-level=none],[data-level=short]) header .brand svg path{fill:#2456f5}html:is([data-level=none],[data-level=short]) header .brand svg rect:first-of-type{fill:#fff}
 header .in{display:flex;align-items:center;gap:10px 22px;min-height:68px}
@@ -60,8 +60,8 @@ footer p{font-size:15px;color:#b9c8e8;max-width:60em}footer p+p{margin-top:6px;d
 <main>
 <section class="ask"><div class="in">
 <h1>Bourse ou piège ?</h1>
-<p class="say">Collez l'offre que vous avez reçue. L'outil montre les phrases qui doivent vous alerter.</p>
-<form class="box" id="form"><textarea id="offre" rows="4" spellcheck="false" aria-label="Texte de l'offre" aria-describedby="info" placeholder="Collez le message, l'e-mail ou l'annonce. Vous avez une capture d'écran ou une affiche ? Choisissez « Lire une image »."></textarea>
+<p class="say">Collez l'offre ou le lien que vous avez reçu. L'outil montre les phrases qui doivent vous alerter.</p>
+<form class="box" id="form"><textarea id="offre" rows="4" spellcheck="false" aria-label="Texte de l'offre" aria-describedby="info" placeholder="Collez le message, l'e-mail ou le lien de l'offre. Vous avez une capture d'écran ou une affiche ? Choisissez « Lire une image »."></textarea>
 <div><button class="btn soft" id="image" type="button">Lire une image</button><input type="file" id="fichier" accept="image/*" multiple hidden><button class="btn soft" id="coller" type="button">Coller</button><button class="btn blue" id="go" type="submit">Vérifier l'offre</button></div></form>
 <div class="try"><button id="ex1" type="button">Essayer avec une arnaque</button><button id="ex2" type="button">Essayer avec une offre normale</button></div>
 <p id="info" role="status"></p>
@@ -82,7 +82,7 @@ footer p{font-size:15px;color:#b9c8e8;max-width:60em}footer p+p{margin-top:6px;d
 <details name="cas"><summary>Visa canadien gratuit</summary><p>Une page qui imite l'immigration canadienne promet un visa facile et gratuit. <a href="https://africacheck.org/fr/fact-checks/meta-programme-fact-checks/cette-offre-pour-lobtention-gratuite-dun-visa-canadien-est" target="_blank" rel="noopener">Lire l'enquête de Africa Check</a></p></details>
 </div></section>
 <section class="paid"><div class="in"><h2>Vous avez déjà payé ?</h2><ol><li>Appelez tout de suite votre banque ou votre opérateur de mobile money, et demandez le blocage.</li><li>Gardez les messages, les numéros et les reçus.</li><li>Portez plainte, et prévenez vos proches.</li></ol></div></section>
-<section class="how"><div class="in"><p>L'outil peut se tromper ou manquer une arnaque. Il ne dit jamais qu'une offre est sûre.</p><p>Des règles cherchent des formules connues, en français et en anglais, dans votre navigateur. Une image est lue sur votre appareil, sans être envoyée. Si vous le demandez, une IA relit le message. Dans tous les cas, retrouvez l'offre sur le site officiel avant de payer ou d'envoyer un document.</p></div></section>
+<section class="how"><div class="in"><p>L'outil peut se tromper ou manquer une arnaque. Il ne dit jamais qu'une offre est sûre.</p><p>Des règles cherchent des formules connues, en français et en anglais, dans votre navigateur. Une image est lue sur votre appareil, sans être envoyée. Un lien est ouvert par notre service, qui lit la page à votre place. Si vous le demandez, une IA relit le message. Dans tous les cas, retrouvez l'offre sur le site officiel avant de payer ou d'envoyer un document.</p></div></section>
 </main>
 <footer><div class="in"><b>Sakayo Tech</b>
 <ul aria-label="Réseaux sociaux">
@@ -95,7 +95,7 @@ footer p{font-size:15px;color:#b9c8e8;max-width:60em}footer p+p{margin-top:6px;d
 </ul>
 <p>© <span id="an">2026</span> Sakayo Tech. Tous droits réservés. Outil d'information gratuit, sans lien avec les organismes cités.</p>
 <p>Version bêta, encore en test. <button id="signaler" type="button">Signaler une erreur</button> <a href="confidentialite.html">Confidentialité et mentions légales</a></p></div></footer>
-<script src="config.js?v=0.6.9"></script><script src="engine.js?v=0.6.9"></script><script src="ai.js?v=0.6.9"></script><script src="ui.js?v=0.6.9"></script><script src="ocr.js?v=0.6.9"></script>
+<script src="config.js?v=0.7.0"></script><script src="engine.js?v=0.7.0"></script><script src="ai.js?v=0.7.0"></script><script src="lien.js?v=0.7.0"></script><script src="ui.js?v=0.7.0"></script><script src="ocr.js?v=0.7.0"></script>
 <script>
 {
 const $ = i => document.getElementById(i), page = document.documentElement;
@@ -109,22 +109,34 @@ Bourse de 1 750 £ par mois pendant trois ans. Funding covers Home fees only.
 Le candidat doit avoir un master en informatique et un score IELTS de 6.5.
 Dossier : CV, lettre de motivation, relevés de notes et deux lettres de recommandation.
 Date limite : 15 mars 2027. Aucun frais de dossier n'est demandé.`};
-const PRIVE = "Votre texte reste dans votre navigateur" + (CONFIG.AI_URL ? ", sauf si vous demandez l'avis de l'IA." : ".");
+let busy = false;
+const PRIVE = "Votre texte reste dans votre navigateur" + (CONFIG.AI_URL ? ", sauf si vous ouvrez un lien ou demandez l'avis de l'IA." : ".");
 const info = (t, err) => { $('info').textContent = t; $('info').classList.toggle('err', !!err); };
 const after = r => { page.classList.add('done'); page.dataset.level = r.level; if (!r.ai) scrollTo(0, 0); };
 const back = () => { const f = () => { page.classList.remove('done'); delete page.dataset.level; $('res').replaceChildren(); scrollTo(0, 0); }; document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches ? document.startViewTransition(f) : f(); };
 const reset = () => { $('offre').value = ''; info(PRIVE); if (history.state && history.state.r) history.back(); else back(); setTimeout(() => $('offre').focus(), 350); };
-const check = () => {
-  const t = $('offre').value; if (!t.trim()) { info("Collez d'abord le texte de l'offre.", true); $('offre').focus(); return; }
-  if (!(history.state && history.state.r)) history.pushState({ r: 1 }, '');
-  UI.go($('res'), Checker.analyze(t), { reset, after, focus: true });
+const show = (r, o = {}) => { if (!(history.state && history.state.r)) history.pushState({ r: 1 }, ''); UI.go($('res'), r, { reset, after, focus: true, ...o }); };
+// Ouvre le lien par notre service, puis analyse la page. Le message reçu reste devant, avec ses alertes.
+const readLink = async (t, l, seul) => {
+  const p = await Lien.read(l.url, CONFIG.AI_URL);
+  const r = Checker.analyze(seul ? p.text : `${t.trim()}\n\nPage du lien, ${p.host}\n${p.text}`, { url: p.url, title: seul ? p.title : undefined, links: p.links });
+  r.page = { host: p.host, only: seul }; return r;
+};
+const check = async () => {
+  const t = $('offre').value; if (!t.trim()) { info("Collez d'abord le texte ou le lien de l'offre.", true); $('offre').focus(); return; }
+  if (busy) return;
+  const l = CONFIG.AI_URL ? Lien.find(t) : null;
+  if (!Lien.only(t, l)) { const r = Checker.analyze(t); if (l && !l.login && r.level === 'short') r.advice = 'Ce message ne dit presque rien. Lisez la page du lien, juste en dessous.'; return show(r, l ? { link: l, openLink: async () => show(await readLink(t, l, false)) } : {}); }
+  busy = true; $('go').disabled = $('image').disabled = true; info(`Ouverture de ${l.host}… La page est lue par notre service, pas par votre appareil.`);
+  try { const r = await readLink(t, l, true); info(PRIVE); show(r); }
+  catch (e) { const r = Checker.analyze(t); if (r.flags.length) { info(PRIVE); r.advice = e.message; show(r); } else info(e.message || "Le lien n'a pas pu être lu.", true); }
+  busy = false; $('go').disabled = $('image').disabled = false;
 };
 // Retour au formulaire seulement si un résultat est affiché. Un lien #section ne doit rien changer.
 addEventListener('popstate', () => { if (page.classList.contains('done') && !(history.state && history.state.r)) back(); });
 document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => { const t = $(a.hash.slice(1)); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
 if (history.state && history.state.r) history.replaceState(null, '');
 $('form').onsubmit = e => { e.preventDefault(); check(); };
-let busy = false;
 const lire = async files => {
   files = [...files].filter(f => f.type.startsWith('image/')).slice(0, 4); if (!files.length || busy) return;
   busy = true; $('image').disabled = $('go').disabled = true; const out = [];
