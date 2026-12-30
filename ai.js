@@ -32,7 +32,9 @@
     const found = d.signes.map(keep).filter(Boolean), conds = d.conditions.map(keep).filter(Boolean);
     // Un coût laissé au candidat est une condition, pas un signe d'arnaque
     const cost = x => !x.high && /a (?:la|votre|sa|leur) charge|a (?:vos|ses|leurs) frais|not covered|not included|non (?:pris|couvert)|own expense/.test(flatText(x.label + ' ' + x.quote).o);
-    const signs = found.filter(x => !cost(x)); conds.push(...found.filter(x => cost(x) && !conds.some(c => c.quote === x.quote)));
+    // Un simple bouton (« Apply now ») n'est pas une pression
+    const button = x => /^\W*(?:(?:apply|register|enroll?|sign up|join|start)(?: (?:now|here|today|online))?|learn more|click here|postulez?(?: (?:maintenant|ici|en ligne|vite))?|(?:inscrivez-vous|je m'inscris|s'inscrire|candidatez)(?: (?:maintenant|ici|en ligne))?|cliquez ici|en savoir plus)\W*$/.test(flatText(x.quote).o);
+    const signs = found.filter(x => !cost(x) && !button(x)); conds.push(...found.filter(x => cost(x) && !conds.some(c => c.quote === x.quote)));
     const doubt = d.avis === 'suspect' && !found.length;
     const out = { ...r, flags: [...r.flags], traps: [...r.traps], facts: r.facts.map(f => ({ ...f })) };
     const extra = [];

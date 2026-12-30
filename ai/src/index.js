@@ -27,7 +27,7 @@ Remplis les champs dans cet ordre, en français simple :
 - Demande-t-on des papiers originaux, un passeport, un code ou des données bancaires trop tôt ?
 - Le gain est-il trop beau pour le travail ou le niveau demandé ?
 - Promet-on une place réservée, un résultat sûr, un passage par une connaissance ?
-- Parle-t-on de discrétion, d'urgence, d'un agent ou d'une personne privée ?
+- Parle-t-on de discrétion, d'urgence, d'un agent ou d'une personne privée ? Un bouton « Apply now » ou « Postulez maintenant » n'est pas une urgence.
 - L'organisme est-il absent, inconnu ou imité ?
 Si tu trouves une chose anormale, tu DOIS l'écrire dans signes, pas seulement dans resume. 5 au plus. gravite "haute" : argent, code, données bancaires, papiers originaux, résultat garanti ou fraude. Sinon "moyenne".
 2. avis : "suspect" s'il y a au moins un signe, "normal" si l'offre ressemble à une vraie offre, "incomplet" si le texte ne permet pas de juger.
